@@ -12,6 +12,7 @@
 - add `registerScopeHundredService` for padrón A100 parameter tables (`ws_sr_padron_a100`): `getParameterCollection(collectionName)` returns provinces, address types, legal forms and the rest of the padrón catalogs — see [Padrón alcance 100](https://ralcorta.github.io/arcasdk/services/consulta_padron_alcance_100)
 - add `PeriodoAsoc` on WSFE vouchers so credit/debit notes can satisfy ARCA error 10197 without a specific `CbtesAsoc`
 - add `onEvent` to the `Arca` context: it receives `request`, `response` and `error` events for every call to ARCA, WSAA included, with the call parameters, the parsed result or fault and the XML (WSAA token, sign and signed login request redacted), the duration and an id that ties each request to its outcome, to log, measure or react without a specific logger — see [`onEvent`](https://ralcorta.github.io/arcasdk/config#onevent)
+- complete `getVoucherInfo`: it now returns everything `FECompConsultar` reports — sales point and voucher type, receiver IVA condition, service period and payment due date, `canMisMonExt`, IVA and tax breakdowns, associated vouchers or period, optionals, buyers, activities, and every observation with its code in `observacionesDetalle` (`observaciones` keeps the first message)
 
 ### 🩹 Fixes
 
@@ -26,6 +27,7 @@
 - propagate `CbteFchHsGen` (`yyyymmddhhmiss`) on CAEA usage reports (`informCaeaUsage` / `FECAEARegInformativo`), required for contingency points of sale (ARCA 1440; mandatory for all CAEA PV from RG 5782) ([#228](https://github.com/ralcorta/arcasdk/issues/228))
 - share a single WSAA login between concurrent calls for the same service, and recover from `coe.alreadyAuthenticated` by re-reading the ticket storage, where another instance may have saved the ticket
 - `getVoucherInfo` returns the ARCA errors (`{ errors }`) instead of `null` when `FECompConsultar` answers without `ResultGet`, so a voucher that does not exist (602) can be told from an invalid request (10202, 10204); it still returns `null` when ARCA answers nothing at all. **Migration:** callers that treated any falsy/`null` result as “voucher not found” must now check `errors.err` for code `602` (see [Información de Comprobante](https://ralcorta.github.io/arcasdk/services/facturacion_electronica.html#informacion-de-comprobante))
+- accept `DocTipo` 0 (CI Policía Federal) in WSFE vouchers: it is a valid ARCA document type, so only a missing or negative value is rejected before the SOAP call
 - stop pre-validating WSFE `ImpTotal` in the SDK (ARCA error 10048), so fiscally valid exempt vouchers such as Recibo A (`ImpOpEx = ImpTotal`) are no longer rejected before the SOAP call
 - expand `isTypeA/B/C/M()` to Recibos, NC and ND of that class, so type-C IVA rules apply to Recibo/NC/ND C and not only Factura C (`CbteTipo` 11)
 - map XSD restricted numeric simpleTypes to `number` in generated SOAP DTOs (WSCT, WSFECRED)
