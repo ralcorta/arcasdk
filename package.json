@@ -65,7 +65,7 @@
   "homepage": "https://github.com/ralcorta/arcasdk#readme",
   "overrides": {
     "axios": "^1.18.1",
-    "follow-redirects": "^1.16.0",
+    "follow-redirects": "^1.16.2",
     "@xmldom/xmldom": "^0.9.10",
     "std-env": "3.10.0"
   },
