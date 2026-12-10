@@ -43,14 +43,14 @@
   "license": "ISC",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@nx/eslint": "^22.7.2",
-    "@nx/jest": "^22.7.2",
-    "@nx/js": "^22.7.2",
+    "@nx/eslint": "^24.1.1",
+    "@nx/jest": "^24.1.1",
+    "@nx/js": "^24.1.1",
     "@types/jsdom": "^28.0.1",
     "@typescript-eslint/eslint-plugin": "^8.59.3",
     "@typescript-eslint/parser": "^8.59.3",
     "mermaid": "^11.16.1",
-    "nx": "^22.7.2",
+    "nx": "^24.1.1",
     "tsconfig-paths": "^4.2.0",
     "vitepress": "^1.6.4",
     "vitepress-plugin-mermaid": "^2.0.17"
