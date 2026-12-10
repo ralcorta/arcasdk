@@ -51,7 +51,8 @@ export interface ArcaErrorEvent extends ArcaEventBase {
 /**
  * Event for one call to ARCA. `params`, `result`, `fault` and `xml` are copies with
  * the WSAA token and sign, and the signed request sent to WSAA, replaced by
- * `[REDACTED]`.
+ * `[REDACTED]`. On `error` events, `error` is the raw thrown value and is not
+ * redacted — do not log or serialize it wholesale.
  */
 export type ArcaEvent = ArcaRequestEvent | ArcaResponseEvent | ArcaErrorEvent;
 
