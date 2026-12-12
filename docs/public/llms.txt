@@ -104,7 +104,7 @@ const points = await arca.electronicBillingService.getSalesPoints();
 | `key` | Clave privada PEM (contenido o ruta) |
 | `production` | `true` = producción, `false`/omitido = homologación |
 | `ticketPath` | Carpeta para cachear tickets WSAA (Node.js) |
-| `ticketStorage` | Storage custom (Redis, DB) para serverless |
+| `ticketStorage` | Storage custom (DB) o `RedisTicketStorage` de `@arcasdk/redis-storage` para serverless o varias instancias |
 | `handleTicket` | `true` = vos pasás credenciales WSAA ya obtenidas |
 | `onEvent` | Callback con `request` / `response` / `error` de cada llamada (params/result/fault/xml con token y sign ocultos; no serializar `error` crudo) para logs o métricas |
 
