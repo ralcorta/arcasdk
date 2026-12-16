@@ -154,6 +154,7 @@ export class Voucher {
     return VoucherTypesByClass.B.includes(this.data.CbteTipo);
   }
 
+  /** Tipos 51 a 54: ex clase M, ahora clase A con leyenda "OPERACIÓN SUJETA A RETENCIÓN" (RG 5762/2025). */
   isTypeM(): boolean {
     return VoucherTypesByClass.M.includes(this.data.CbteTipo);
   }

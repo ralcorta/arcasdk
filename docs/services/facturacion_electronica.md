@@ -57,10 +57,10 @@ El método principal para generar una factura y obtener el CAE.
 | 13     | Nota de Crédito C                  |
 | 15     | Recibo C                           |
 | 49     | Bienes Usados                      |
-| 51     | Factura M                          |
-| 52     | Nota de Débito M                   |
-| 53     | Nota de Crédito M                  |
-| 54     | Recibo M                           |
+| 51     | Factura A con leyenda (ex Factura M — RG 5762/2025)         |
+| 52     | Nota de Débito A con leyenda (ex Nota de Débito M)          |
+| 53     | Nota de Crédito A con leyenda (ex Nota de Crédito M)        |
+| 54     | Recibo A con leyenda (ex Recibo M)                          |
 | 81     | Tique Factura A                    |
 | 82     | Tique Factura B                    |
 | 83     | Tique                              |
