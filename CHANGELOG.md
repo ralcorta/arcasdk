@@ -2,7 +2,7 @@
 
 ### 💥 Breaking Changes
 
-- `@arcasdk/pdf`: `VOUCHER_TYPE_LETTER` maps types 51 to 53 to `"A"` instead of `"M"`, since class M no longer exists (RG 5762/2025). Code that checks for `"M"` must be updated
+- `@arcasdk/pdf`: `VOUCHER_TYPE_LETTER` maps types 51 to 53 to `"A"` instead of `"M"`. Under RG 5762/2025, ARCA no longer grants class M authorizations and these types are class A with the "OPERACIÓN SUJETA A RETENCIÓN" legend. Code that checks for `"M"` must be updated
 
 ### 🚀 Features
 

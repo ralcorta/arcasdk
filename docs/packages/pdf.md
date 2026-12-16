@@ -456,7 +456,7 @@ stream.pipe(res);
 
 ### Clase A con leyenda (ex Factura M)
 
-Desde la RG (ARCA) 5762/2025 la clase M no existe: los tipos 51 a 54 son comprobantes clase A con la leyenda "OPERACIÓN SUJETA A RETENCIÓN". Se dibujan con letra **A**, el layout de la Factura A (IVA discriminado) y la leyenda en la cabecera, aunque `cbteLetra` venga como `"M"`.
+Desde la RG 5762/2025 ARCA ya no otorga habilitación de clase M: los tipos 51 a 54 son comprobantes clase A con la leyenda "OPERACIÓN SUJETA A RETENCIÓN". Se dibujan con letra **A**, el layout de la Factura A (IVA discriminado) y la leyenda en la cabecera, aunque `cbteLetra` venga como `"M"`.
 
 ---
 
