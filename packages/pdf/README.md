@@ -105,6 +105,10 @@ const stream = await generator.generateStream(data);
 stream.pipe(res); // Express response
 ```
 
+## Cambios incompatibles
+
+- `VOUCHER_TYPE_LETTER` mapea los tipos 51 a 53 a `"A"` en lugar de `"M"`, porque ARCA dejó de otorgar la clase M (RG 5762/2025). El código que compare la letra con `"M"` tiene que actualizarse.
+
 ## Documentación
 
 Para la documentación completa (tipos de comprobante, estructura de datos, templates personalizados, integración con `@arcasdk/core`):
