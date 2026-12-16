@@ -1,5 +1,9 @@
 ## Unreleased
 
+### 💥 Breaking Changes
+
+- `@arcasdk/pdf`: `VOUCHER_TYPE_LETTER` maps types 51 to 53 to `"A"` instead of `"M"`, since class M no longer exists (RG 5762/2025). Code that checks for `"M"` must be updated
+
 ### 🚀 Features
 
 - add `wsctService` for class T tourism vouchers (WSCT): authorization, queries and catalogs via `arca.wsctService` — see [Comprobantes T de turismo](https://ralcorta.github.io/arcasdk/services/comprobantes_turismo)

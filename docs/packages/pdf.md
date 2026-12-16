@@ -486,7 +486,7 @@ const data: InvoiceData = {
     documentoTipo: "DNI",
     documentoNro: "30111222",
   },
-  leyendas: ["Alícuota IBMza 3,00% – Ley N.º 9655"],
+  leyendas: ["Alícuota de Ingresos Brutos: 3,00%"],
 };
 ```
 
