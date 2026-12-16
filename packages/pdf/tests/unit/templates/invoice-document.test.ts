@@ -1356,6 +1356,19 @@ describe("InvoiceDocument", () => {
       );
     });
 
+    it("should escape HTML in free legends", () => {
+      const html = InvoiceDocument({
+        data: makeInvoice({
+          leyendas: ['<img src=x onerror="alert(1)"> & Ley'],
+        }),
+        options: baseOptions,
+      });
+      expect(html).not.toContain("<img src=x");
+      expect(html).toContain(
+        '<div class="legend-text">&lt;img src&#x3D;x onerror&#x3D;&quot;alert(1)&quot;&gt; &amp; Ley</div>',
+      );
+    });
+
     it("should render free legends on factura E", () => {
       const html = InvoiceDocument({
         data: makeInvoice({

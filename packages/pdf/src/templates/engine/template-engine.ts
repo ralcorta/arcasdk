@@ -140,6 +140,9 @@ function registerHelpers(hbs: typeof Handlebars): void {
   hbs.registerHelper("default", (a: unknown, b: unknown) => a || b);
   hbs.registerHelper("isNull", (a: unknown) => a == null);
   hbs.registerHelper("len", (a: unknown[]) => (a ? a.length : 0));
+  hbs.registerHelper("escapeHtml", (value: unknown) =>
+    hbs.escapeExpression(String(value ?? "")),
+  );
 }
 
 let initialized = false;

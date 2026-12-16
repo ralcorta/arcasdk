@@ -95,11 +95,11 @@
     <div class="legend-row"><span>IVA Contenido:</span><span>{{formatCurrency legends.transparenciaFiscal.ivaContenido data.moneda}}</span></div>
     <div class="legend-row"><span>Otros Impuestos Nacionales Indirectos:</span><span>{{formatCurrency legends.transparenciaFiscal.otrosImpuestosNacionalesIndirectos data.moneda}}</span></div>
   </div>
-  {{#each legends.pie}}<div class="legend-text">{{this}}</div>{{/each}}
+  {{#each legends.pie}}<div class="legend-text">{{escapeHtml this}}</div>{{/each}}
 </div>
 {{else if (len legends.pie)}}
 <div class="legends">
-  {{#each legends.pie}}<div class="legend-text">{{this}}</div>{{/each}}
+  {{#each legends.pie}}<div class="legend-text">{{escapeHtml this}}</div>{{/each}}
 </div>
 {{/if}}
 {{/inline}}
