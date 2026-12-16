@@ -38,10 +38,14 @@ export class InvoicePdfGenerator {
       includeQr: true,
       ...rest,
     };
+    // compileTemplate and InvoiceDocument already resolve legends; custom
+    // template functions receive them from here
     if (typeof template === "string") {
       this.renderTemplate = compileTemplate(template);
+    } else if (template) {
+      this.renderTemplate = (props) => template(withLegends(props));
     } else {
-      this.renderTemplate = template ?? InvoiceDocument;
+      this.renderTemplate = InvoiceDocument;
     }
   }
 
@@ -84,9 +88,7 @@ export class InvoicePdfGenerator {
 
     const renderTemplate = this.renderTemplate;
     const optsWithCopy = { ...this.opts, copy };
-    const html = renderTemplate(
-      withLegends({ data, options: optsWithCopy, qrDataUrl }),
-    );
+    const html = renderTemplate({ data, options: optsWithCopy, qrDataUrl });
 
     const browser = await puppeteer.launch({ headless: true });
     try {
