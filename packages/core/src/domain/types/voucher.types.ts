@@ -13,13 +13,14 @@ export const VoucherTypes = {
   NOTA_CREDITO_C: 13,
   RECIBO_C: 15,
   BIENES_USADOS: 49,
+  /** Ex clase M: clase A con leyenda "OPERACIÓN SUJETA A RETENCIÓN" (RG 5762/2025) */
   FACTURA_M: 51,
   NOTA_DEBITO_M: 52,
   NOTA_CREDITO_M: 53,
   RECIBO_M: 54,
 } as const;
 
-/** Clase fiscal A/B/C/M: factura, ND, NC y recibo de esa letra. */
+/** Clase fiscal A/B/C/M: factura, ND, NC y recibo de esa letra. Los tipos 51-54 corresponden a ex clase M (clase A con leyenda, RG 5762/2025). */
 export const VoucherTypesByClass: Record<"A" | "B" | "C" | "M", number[]> = {
   A: [
     VoucherTypes.FACTURA_A,

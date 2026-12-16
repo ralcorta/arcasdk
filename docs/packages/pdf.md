@@ -472,7 +472,7 @@ El paquete agrega las leyendas que exige la normativa a partir de `cbteTipo`, `r
 | PAGO EN CBU INFORMADA (RG 5762)                            | Clase A con `pagoEnCbuInformada: true`                                                                                                | Cabecera                                              |
 | Leyendas libres                                            | `leyendas` (p. ej. transparencia de Ingresos Brutos provincial)                                                                       | Espacio inferior izquierdo, después de las nacionales |
 
-En la transparencia fiscal, el IVA contenido es `importeIva` y los otros impuestos nacionales indirectos son la suma de los `tributos` con id 1 (Impuestos nacionales) y 4 (Impuestos internos). Ambos se pueden reemplazar con `transparenciaFiscal`, que además fuerza la leyenda para receptores con otra condición (p. ej. exentos).
+En la transparencia fiscal, el IVA contenido es `importeIva` y los otros impuestos nacionales indirectos son la suma de los `tributos` con id 1 (Impuestos nacionales) y 4 (Impuestos internos). En línea con la RG 5614/2024, el bloque automático solo se imprime para consumidores finales (`condicionIvaId = 5`); para otros receptores (p. ej. sujetos exentos, `condicionIvaId = 4`) es opt-in pasando `transparenciaFiscal`, que además permite reemplazar ambos importes.
 
 ```ts
 const data: InvoiceData = {
