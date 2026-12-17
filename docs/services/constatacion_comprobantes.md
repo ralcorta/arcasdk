@@ -30,9 +30,9 @@ const result = await arca.wscdcService.constatarComprobante({
     CbteNro: 31,
     CbteFch: "20260924", // yyyymmdd
     ImpTotal: 507.74,
-    CodAutorizacion: "86390926314486",
+    CodAutorizacion: "12345678901234",
     DocTipoReceptor: "80", // CUIT
-    DocNroReceptor: "20077041096",
+    DocNroReceptor: "20222222223",
   },
 });
 
@@ -59,9 +59,9 @@ if (constatacion.Resultado === "A") {
       "CbteNro": 31,
       "CbteFch": "20260924",
       "ImpTotal": 507.74,
-      "CodAutorizacion": "86390926314486",
+      "CodAutorizacion": "12345678901234",
       "DocTipoReceptor": "80",
-      "DocNroReceptor": "20077041096"
+      "DocNroReceptor": "20222222223"
     },
     "Resultado": "A",
     "FchProceso": "20260925094622",

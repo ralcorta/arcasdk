@@ -65,6 +65,8 @@ export class CdcRepository
     input: ConstatarComprobanteInput,
   ): Promise<IComprobanteConstatarOutput> {
     const client = await this.getClient();
+    // El contrato generado marca campos minOccurs="0" como obligatorios;
+    // node-soap omite las propiedades undefined al serializar el XML.
     const [output] = await client.ComprobanteConstatarAsync(
       input as IComprobanteConstatarInput,
     );

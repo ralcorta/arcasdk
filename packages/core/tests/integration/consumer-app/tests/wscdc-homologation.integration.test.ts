@@ -32,6 +32,15 @@ describeOrSkip(
         expectNonEmptyString("DbServer", result.ComprobanteDummyResult.DbServer);
         expectNonEmptyString("AuthServer", result.ComprobanteDummyResult.AuthServer);
       });
+
+      it("funciona después de llamar a WSFE en el mismo proceso (keepAlive: false)", async () => {
+        const wsfeStatus = await arca.electronicBillingService.getServerStatus();
+        expectNonEmptyString("WSFE AppServer", wsfeStatus.AppServer);
+
+        const wscdcStatus = await arca.wscdcService.dummy();
+        expect(wscdcStatus.ComprobanteDummyResult).toBeDefined();
+        expectNonEmptyString("WSCDC AppServer", wscdcStatus.ComprobanteDummyResult.AppServer);
+      });
     });
 
     describe("tablas de parámetros", () => {
