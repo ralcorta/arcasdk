@@ -24,6 +24,7 @@ describe("Consumer smoke: paquete instalado como dependencia npm", () => {
     expect(Object.getOwnPropertyDescriptor(Arca.prototype, "wsfexService")?.get).toBeDefined();
     expect(Object.getOwnPropertyDescriptor(Arca.prototype, "wsfecredService")?.get).toBeDefined();
     expect(Object.getOwnPropertyDescriptor(Arca.prototype, "wsctService")?.get).toBeDefined();
+    expect(Object.getOwnPropertyDescriptor(Arca.prototype, "wscdcService")?.get).toBeDefined();
     expect(Object.getOwnPropertyDescriptor(Arca.prototype, "registerScopeHundredService")?.get).toBeDefined();
   });
 });
