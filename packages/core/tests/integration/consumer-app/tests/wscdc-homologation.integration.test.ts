@@ -35,7 +35,7 @@ describeOrSkip(
 
       it("funciona después de llamar a WSFE en el mismo proceso (keepAlive: false)", async () => {
         const wsfeStatus = await arca.electronicBillingService.getServerStatus();
-        expectNonEmptyString("WSFE AppServer", wsfeStatus.AppServer);
+        expectNonEmptyString("WSFE appServer", wsfeStatus.appServer);
 
         const wscdcStatus = await arca.wscdcService.dummy();
         expect(wscdcStatus.ComprobanteDummyResult).toBeDefined();
