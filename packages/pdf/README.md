@@ -12,6 +12,8 @@ Generador de comprobantes electrónicos en formato PDF con diseño oficial de AR
 - Soporte para múltiples copias (Original, Duplicado, Triplicado, Cuadruplicado)
 - Soporte para servicios (período facturado, vencimiento de pago)
 - Soporte para tributos adicionales y comprobantes asociados
+- Leyendas obligatorias: transparencia fiscal (Ley 27.743), Ley 27.618, clase A con leyenda (RG 5762) y leyendas libres
+- QR para comprobantes autorizados con CAE o CAEA
 - Monedas: Pesos Argentinos (ARS) y Dólares Estadounidenses (USD)
 - Templates personalizables
 - Independiente de `@arcasdk/core` — se puede usar de forma standalone
@@ -102,6 +104,10 @@ const pdf = await generator.generate(data);
 const stream = await generator.generateStream(data);
 stream.pipe(res); // Express response
 ```
+
+## Cambios incompatibles
+
+- `VOUCHER_TYPE_LETTER` mapea los tipos 51 a 53 a `"A"` en lugar de `"M"`, porque ARCA dejó de otorgar la clase M (RG 5762/2025). El código que compare la letra con `"M"` tiene que actualizarse.
 
 ## Documentación
 

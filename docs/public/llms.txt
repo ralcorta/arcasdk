@@ -93,6 +93,7 @@ const points = await arca.electronicBillingService.getSalesPoints();
 - `registerScopeFiveService` — padrón A5
 - `registerScopeTenService` — padrón A10
 - `registerScopeThirteenService` — padrón A13
+- `registerScopeHundredService` — padrón A100 (tablas de parámetros)
 - `registerInscriptionProofService` — constancia de inscripción
 - `genericService` — cualquier WSDL/SOAP de ARCA
 
@@ -107,6 +108,7 @@ const points = await arca.electronicBillingService.getSalesPoints();
 | `ticketPath` | Carpeta para cachear tickets WSAA (Node.js) |
 | `ticketStorage` | Storage custom (Redis, DB) para serverless |
 | `handleTicket` | `true` = vos pasás credenciales WSAA ya obtenidas |
+| `onEvent` | Callback con `request` / `response` / `error` de cada llamada (params/result/fault/xml con token y sign ocultos; no serializar `error` crudo) para logs o métricas |
 
 Requisito previo: certificados emitidos en el portal ARCA y web service autorizado para ese certificado.
 

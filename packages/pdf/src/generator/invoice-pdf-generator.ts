@@ -9,6 +9,7 @@ import {
   ResolvedPdfOptions,
 } from "@src/types/invoice-data.types";
 import { buildArcaQrUrl } from "@src/utils/qr.utils";
+import { withLegends } from "@src/utils/legends.utils";
 import { InvoiceDocument } from "@src/templates/arca-default";
 import { compileTemplate } from "@src/templates/engine";
 
@@ -37,10 +38,14 @@ export class InvoicePdfGenerator {
       includeQr: true,
       ...rest,
     };
+    // compileTemplate and InvoiceDocument already resolve legends; custom
+    // template functions receive them from here
     if (typeof template === "string") {
       this.renderTemplate = compileTemplate(template);
+    } else if (template) {
+      this.renderTemplate = (props) => template(withLegends(props));
     } else {
-      this.renderTemplate = template ?? InvoiceDocument;
+      this.renderTemplate = InvoiceDocument;
     }
   }
 

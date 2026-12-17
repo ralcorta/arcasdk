@@ -11,6 +11,7 @@ import {
   CURRENCY_CODE,
 } from "@src/constants/voucher.constants";
 import { numberToWords } from "@src/utils/number-to-words.utils";
+import { withLegends } from "@src/utils/legends.utils";
 
 function registerHelpers(hbs: typeof Handlebars): void {
   hbs.registerHelper("formatDate", (date: string) => formatDate(date));
@@ -109,8 +110,7 @@ function registerHelpers(hbs: typeof Handlebars): void {
     "tributoImporte",
     (
       tributosArray:
-        | Array<{ descripcion: string; importe: number }>
-        | undefined,
+        Array<{ descripcion: string; importe: number }> | undefined,
       descripcion: string,
     ) => {
       if (!tributosArray || !Array.isArray(tributosArray)) return 0;
@@ -140,6 +140,9 @@ function registerHelpers(hbs: typeof Handlebars): void {
   hbs.registerHelper("default", (a: unknown, b: unknown) => a || b);
   hbs.registerHelper("isNull", (a: unknown) => a == null);
   hbs.registerHelper("len", (a: unknown[]) => (a ? a.length : 0));
+  hbs.registerHelper("escapeHtml", (value: unknown) =>
+    hbs.escapeExpression(String(value ?? "")),
+  );
 }
 
 let initialized = false;
@@ -155,7 +158,7 @@ export function compileTemplate(
 ): (props: InvoiceTemplateProps) => string {
   ensureHelpers();
   const compiled = Handlebars.compile(source, { noEscape: true });
-  return (props: InvoiceTemplateProps) => compiled(props);
+  return (props: InvoiceTemplateProps) => compiled(withLegends(props));
 }
 
 export { Handlebars, ensureHelpers };
