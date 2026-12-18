@@ -3,6 +3,7 @@ import { WSAuthParam } from "@application/types/auth.types";
 import { WsdlPath, WsdlPaths } from "./wsdl-path.types";
 import { Endpoint, Endpoints } from "./endpoints.types";
 import {
+  cdcExcludeMethods,
   fexExcludeMethods,
   mapFecredAuth,
   mapPadronAuth,
@@ -17,6 +18,7 @@ export interface ArcaServiceConfig {
   endpointProduction: Endpoint;
   endpointTesting: Endpoint;
   forceSoap12Headers?: boolean;
+  keepAlive?: boolean;
   authMapper?: (auth: WSAuthParam) => Record<string, unknown>;
   excludeMethods?: string[];
 }
@@ -60,6 +62,14 @@ export const ArcaServiceConfigs: Partial<
     authMapper: mapWsctAuth,
     excludeMethods: wsctExcludeMethods,
   },
+  [ArcaServiceNames.WSCDC]: {
+    wsdlProduction: WsdlPaths.WSCDC,
+    wsdlTesting: WsdlPaths.WSCDC_TEST,
+    endpointProduction: Endpoints.WSCDC,
+    endpointTesting: Endpoints.WSCDC_TEST,
+    keepAlive: false,
+    excludeMethods: cdcExcludeMethods,
+  },
   [ArcaServiceNames.WSSR_INSCRIPTION_PROOF]: {
     wsdlProduction: WsdlPaths.WSSR_INSCRIPTION_PROOF,
     wsdlTesting: WsdlPaths.WSSR_INSCRIPTION_PROOF_TEST,
@@ -93,6 +103,13 @@ export const ArcaServiceConfigs: Partial<
     wsdlTesting: WsdlPaths.WSSR_PADRON_THIRTEEN_TEST,
     endpointProduction: Endpoints.WSSR_PADRON_THIRTEEN,
     endpointTesting: Endpoints.WSSR_PADRON_THIRTEEN_TEST,
+    ...padronServiceConfig,
+  },
+  [ArcaServiceNames.WSSR_PADRON_HUNDRED]: {
+    wsdlProduction: WsdlPaths.WSSR_PADRON_HUNDRED,
+    wsdlTesting: WsdlPaths.WSSR_PADRON_HUNDRED_TEST,
+    endpointProduction: Endpoints.WSSR_PADRON_HUNDRED,
+    endpointTesting: Endpoints.WSSR_PADRON_HUNDRED_TEST,
     ...padronServiceConfig,
   },
 };

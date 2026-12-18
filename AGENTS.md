@@ -4,10 +4,10 @@ Monorepo TypeScript para integrar Web Services de **ARCA** (ex AFIP) en Node.js.
 
 ## Paquetes publicados
 
-| Paquete         | Uso                                                                                      |
-| --------------- | ---------------------------------------------------------------------------------------- |
-| `@arcasdk/core` | WSAA, facturación electrónica (WSFE), padrones, FCE, WSFEX, WSCT, servicio genérico SOAP |
-| `@arcasdk/pdf`  | PDF de comprobantes (A, B, C, E, M)                                                      |
+| Paquete         | Uso                                                                                             |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| `@arcasdk/core` | WSAA, facturación electrónica (WSFE), padrones, FCE, WSFEX, WSCT, WSCDC, servicio genérico SOAP |
+| `@arcasdk/pdf`  | PDF de comprobantes (A, B, C, E, M)                                                             |
 
 **Importante:** el paquete legacy `afip.ts` en npm es la versión anterior. El desarrollo actual es `@arcasdk/core`.
 
@@ -52,10 +52,12 @@ const taxpayer = await arca.registerScopeFourService.getTaxpayerDetails(20111111
 | `wsfexService`                    | WSFEX — exportación                   |
 | `wsfecredService`                 | WSFECRED — factura de crédito MiPyMEs |
 | `wsctService`                     | WSCT — comprobantes T de turismo      |
+| `wscdcService`                    | WSCDC — constatación de comprobantes  |
 | `registerScopeFourService`        | Padrón alcance 4                      |
 | `registerScopeFiveService`        | Padrón alcance 5                      |
 | `registerScopeTenService`         | Padrón alcance 10                     |
 | `registerScopeThirteenService`    | Padrón alcance 13                     |
+| `registerScopeHundredService`     | Padrón alcance 100 (parámetros)       |
 | `registerInscriptionProofService` | Constancia de inscripción             |
 | `genericService`                  | Cualquier WSDL/SOAP de ARCA           |
 
@@ -65,6 +67,7 @@ const taxpayer = await arca.registerScopeFourService.getTaxpayerDetails(20111111
 - Producción: certificado de producción + `production: true`.
 - El CUIT del contexto debe coincidir con el del certificado.
 - WSAA gestiona tickets automáticamente; en serverless usar `ticketStorage` custom o `handleTicket: true` con credenciales pre-obtenidas.
+- Para loguear o medir las llamadas a ARCA usar `onEvent` en el contexto (`request` / `response` / `error`; token/sign ocultos en params/result/fault/xml — no serializar `error` crudo); no agregar `console.log` dentro de la SDK.
 - Ver [docs/credential_management.md](docs/credential_management.md) y [docs/config.md](docs/config.md).
 
 ## Errores frecuentes

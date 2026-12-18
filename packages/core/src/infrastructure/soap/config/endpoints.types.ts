@@ -39,6 +39,12 @@ export const Endpoints = {
     "https://awshomo.afip.gov.ar/sr-padron/webservices/personaServiceA13",
 
   
+  WSSR_PADRON_HUNDRED:
+    "https://aws.afip.gov.ar/sr-parametros/webservices/parameterServiceA100",
+  WSSR_PADRON_HUNDRED_TEST:
+    "https://awshomo.afip.gov.ar/sr-parametros/webservices/parameterServiceA100",
+
+  
   WSFEX: "https://servicios1.afip.gov.ar/wsfexv1/service.asmx",
   WSFEX_TEST: "https://wswhomo.afip.gov.ar/wsfexv1/service.asmx",
 
@@ -49,6 +55,10 @@ export const Endpoints = {
   
   WSCT: "https://serviciosjava.afip.gob.ar/wsct/CTService",
   WSCT_TEST: "https://fwshomo.afip.gov.ar/wsct/CTService",
+
+  
+  WSCDC: "https://servicios1.afip.gov.ar/WSCDC/service.asmx",
+  WSCDC_TEST: "https://wswhomo.afip.gov.ar/WSCDC/service.asmx",
 } as const;
 
 export type Endpoint = (typeof Endpoints)[keyof typeof Endpoints];

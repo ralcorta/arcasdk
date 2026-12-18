@@ -77,6 +77,22 @@ const WSDL_CONFIGS = [
     },
   },
   {
+    wsdl: "wscdc.wsdl",
+    dtoPackage: "cdc",
+    sections: {
+      "Service/ServiceSoap": {
+        folder: "CDCService",
+        file: "ServiceSoap.ts",
+        dtoFile: "service-soap.types.ts",
+      },
+      "Service/ServiceSoap12": {
+        folder: "CDCService",
+        file: "ServiceSoap12.ts",
+        dtoFile: "service-soap12.types.ts",
+      },
+    },
+  },
+  {
     wsdl: "wsaa.wsdl",
     dtoPackage: "authentication",
     sections: {
@@ -139,6 +155,17 @@ const WSDL_CONFIGS = [
         folder: "PersonaServiceA13",
         file: "PersonaServiceA13Port.ts",
         dtoFile: "persona-service-a13.types.ts",
+      },
+    },
+  },
+  {
+    wsdl: "ws_sr_padron_a100.wsdl",
+    dtoPackage: "register",
+    sections: {
+      "ParameterServiceA100/ParameterServiceA100Port": {
+        folder: "ParameterServiceA100",
+        file: "ParameterServiceA100Port.ts",
+        dtoFile: "parameter-service-a100.types.ts",
       },
     },
   },

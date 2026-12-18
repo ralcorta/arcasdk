@@ -90,6 +90,10 @@ export default withMermaid(
               link: "/comprobantes_turismo",
             },
             {
+              text: "✅ Constatación de comprobantes",
+              link: "/constatacion_comprobantes",
+            },
+            {
               text: "🔧 Servicio genérico",
               link: "/generic-service",
             },
@@ -112,6 +116,10 @@ export default withMermaid(
                 {
                   text: "1️⃣ 3️⃣ Alcance 13",
                   link: "/consulta_padron_alcance_13",
+                },
+                {
+                  text: "💯 Alcance 100 (parámetros)",
+                  link: "/consulta_padron_alcance_100",
                 },
                 {
                   text: "📃 Constancia inscripción",

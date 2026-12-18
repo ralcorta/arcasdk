@@ -43,6 +43,17 @@ const SERVICE_CHECKS = [
     }),
   },
   {
+    id: "wscdc",
+    name: "Constatación de comprobantes",
+    serviceName: ArcaServiceNames.WSCDC,
+    method: "ComprobanteDummy",
+    parseServers: (result) => ({
+      app: result?.ComprobanteDummyResult?.AppServer,
+      db: result?.ComprobanteDummyResult?.DbServer,
+      auth: result?.ComprobanteDummyResult?.AuthServer,
+    }),
+  },
+  {
     id: "padron_a4",
     name: "Padrón alcance 4",
     serviceName: ArcaServiceNames.WSSR_PADRON_FOUR,
@@ -79,6 +90,17 @@ const SERVICE_CHECKS = [
     id: "padron_a13",
     name: "Padrón alcance 13",
     serviceName: ArcaServiceNames.WSSR_PADRON_THIRTEEN,
+    method: "dummy",
+    parseServers: (result) => ({
+      app: result?.return?.appserver,
+      db: result?.return?.dbserver,
+      auth: result?.return?.authserver,
+    }),
+  },
+  {
+    id: "padron_a100",
+    name: "Padrón alcance 100",
+    serviceName: ArcaServiceNames.WSSR_PADRON_HUNDRED,
     method: "dummy",
     parseServers: (result) => ({
       app: result?.return?.appserver,

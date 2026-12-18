@@ -29,10 +29,12 @@ const arca = new Arca({
 | `wsfexService` | WSFEX | [Facturación de exportación](/services/facturacion_electronica_exportacion) |
 | `wsfecredService` | WSFECRED | [Factura de crédito MiPyMEs](/services/factura_credito_electronica) |
 | `wsctService` | WSCT | [Comprobantes T de turismo](/services/comprobantes_turismo) |
+| `wscdcService` | WSCDC | [Constatación de comprobantes](/services/constatacion_comprobantes) |
 | `registerScopeFourService` | Padrón A4 | [Padrón alcance 4](/services/consulta_padron_alcance_4) |
 | `registerScopeFiveService` | Padrón A5 | [Padrón alcance 5](/services/consulta_padron_alcance_5) |
 | `registerScopeTenService` | Padrón A10 | [Padrón alcance 10](/services/consulta_padron_alcance_10) |
 | `registerScopeThirteenService` | Padrón A13 | [Padrón alcance 13](/services/consulta_padron_alcance_13) |
+| `registerScopeHundredService` | Padrón A100 (parámetros) | [Padrón alcance 100](/services/consulta_padron_alcance_100) |
 | `registerInscriptionProofService` | Constancia inscripción | [Constancia de inscripción](/services/consulta_padron_constancia_inscripcion) |
 | `genericService` | Cualquier WSDL / SOAP genérico | [Servicio genérico](/services/generic-service) |
 
@@ -45,6 +47,7 @@ await arca.electronicBillingService.getServerStatus();
 await arca.wsfexService.dummy();
 await arca.wsfecredService.consultarTiposRetenciones();
 await arca.wsctService.consultarTiposComprobantes();
+await arca.wscdcService.getComprobantesTipo();
 await arca.registerScopeFourService.getTaxpayerDetails(20111111111);
 await arca.genericService.call(ArcaServiceNames.WSFE, "FEDummy", {});
 ```
@@ -73,10 +76,12 @@ await arca.genericService.call(
 | `WSFEX` | `wsfex` |
 | `WSFECRED` | `wsfecred` |
 | `WSCT` | `wsct` |
+| `WSCDC` | `wscdc` |
 | `WSSR_PADRON_FOUR` | `ws_sr_padron_a4` |
 | `WSSR_PADRON_FIVE` | `ws_sr_padron_a5` |
 | `WSSR_PADRON_TEN` | `ws_sr_padron_a10` |
 | `WSSR_PADRON_THIRTEEN` | `ws_sr_padron_a13` |
+| `WSSR_PADRON_HUNDRED` | `ws_sr_padron_a100` |
 | `WSSR_INSCRIPTION_PROOF` | `ws_sr_constancia_inscripcion` |
 | `FE_DUMMY` | `FEDummy` |
 
@@ -154,7 +159,7 @@ Detalle de engines y TLS: [Engines SOAP](/soap-engines) y [`useHttpsAgent`](/con
 El paquete reexporta tipos de la capa de aplicación para armar requests y tipar responses:
 
 - **Facturación:** `IVoucher`, `INextVoucher`, `CreateVoucherResultDto`, DTOs de parámetros y consultas WSFE.
-- **WSFEX / WSFECRED / WSCT:** tipos bajo los namespaces exportados desde `@arcasdk/core` (p. ej. inputs/outputs de `wsfexService`, `wsfecredService` y `wsctService`).
+- **WSFEX / WSFECRED / WSCT / WSCDC:** tipos bajo los namespaces exportados desde `@arcasdk/core` (p. ej. inputs/outputs de `wsfexService`, `wsfecredService`, `wsctService` y `wscdcService`).
 - **Padrón:** DTOs en el módulo de register exportado.
 - **Auth:** `ILoginCredentials`, entidades de dominio como `AccessTicket` y `Voucher` cuando se exportan.
 
@@ -207,7 +212,7 @@ Guía detallada: [Facturación electrónica](/services/facturacion_electronica)
 | `createNextVoucher(req)` | Igual que `createVoucher` pero calcula número siguiente (`INextVoucher`) |
 | `createInvoice(req)` | Sinónimo de `createVoucher` |
 | `createNextInvoice(req)` | Sinónimo de `createNextVoucher` |
-| `getVoucherInfo(number, salesPoint, type)` | Consulta comprobante emitido |
+| `getVoucherInfo(number, salesPoint, type)` | Consulta comprobante emitido (`{ …datos, errors? }` o `null`; “no existe” = error 602 en `errors`, no `null`) |
 | `getVoucherTypes()` | Tipos de comprobante |
 | `getConceptTypes()` | Tipos de concepto |
 | `getDocumentTypes()` | Tipos de documento receptor |
@@ -316,6 +321,21 @@ Guía detallada: [Comprobantes T de turismo](/services/comprobantes_turismo)
 
 ---
 
+### `wscdcService` (WSCDC)
+
+Guía detallada: [Constatación de comprobantes](/services/constatacion_comprobantes)
+
+| Método | Descripción |
+| ------ | ----------- |
+| `dummy()` | Estado del servicio (sin `Auth`) |
+| `constatarComprobante(input)` | Verifica un comprobante (CAE, CAEA o CAI) contra ARCA |
+| `getComprobantesModalidad()` | Modalidades de autorización |
+| `getComprobantesTipo()` | Tipos de comprobante |
+| `getDocumentosTipo()` | Tipos de documento del receptor |
+| `getOpcionalesTipo()` | Tipos de datos opcionales |
+
+---
+
 ### `registerScopeFourService` (Padrón A4)
 
 | Método | Descripción |
@@ -359,6 +379,17 @@ Guía detallada: [Comprobantes T de turismo](/services/comprobantes_turismo)
 | `getTaxIDByDocument(documentNumber)` | CUIT a partir de documento |
 
 [Guía alcance 13](/services/consulta_padron_alcance_13)
+
+---
+
+### `registerScopeHundredService` (Padrón A100)
+
+| Método | Descripción |
+| ------ | ----------- |
+| `getServerStatus()` | `dummy` del servicio |
+| `getParameterCollection(collectionName)` | Tabla de parámetros del Padrón (`SUPA.E_PROVINCIA`, `SUPA.TIPO_DOMICILIO`, …) |
+
+[Guía alcance 100](/services/consulta_padron_alcance_100)
 
 ---
 

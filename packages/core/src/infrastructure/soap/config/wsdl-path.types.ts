@@ -19,6 +19,9 @@ export const WsdlPaths = {
   WSSR_PADRON_THIRTEEN: "ws_sr_padron_a13-production.wsdl",
   WSSR_PADRON_THIRTEEN_TEST: "ws_sr_padron_a13.wsdl",
 
+  WSSR_PADRON_HUNDRED: "ws_sr_padron_a100-production.wsdl",
+  WSSR_PADRON_HUNDRED_TEST: "ws_sr_padron_a100.wsdl",
+
   WSFEX: "wsfex-production.wsdl",
   WSFEX_TEST: "wsfex.wsdl",
 
@@ -27,6 +30,9 @@ export const WsdlPaths = {
 
   WSCT: "wsct-production.wsdl",
   WSCT_TEST: "wsct.wsdl",
+
+  WSCDC: "wscdc-production.wsdl",
+  WSCDC_TEST: "wscdc.wsdl",
 } as const;
 
 export type WsdlPath = (typeof WsdlPaths)[keyof typeof WsdlPaths];

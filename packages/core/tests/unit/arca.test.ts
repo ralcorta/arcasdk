@@ -8,6 +8,7 @@ import { RegisterScopeFourRepository } from "@infrastructure/repositories/regist
 import { RegisterScopeFiveRepository } from "@infrastructure/repositories/register/register-scope-five.repository";
 import { RegisterScopeTenRepository } from "@infrastructure/repositories/register/register-scope-ten.repository";
 import { RegisterScopeThirteenRepository } from "@infrastructure/repositories/register/register-scope-thirteen.repository";
+import { RegisterScopeHundredRepository } from "@infrastructure/repositories/register/register-scope-hundred.repository";
 import { RegisterInscriptionProofRepository } from "@infrastructure/repositories/register/register-inscription-proof.repository";
 import { ElectronicBillingService } from "@application/services/electronic-billing.service";
 import { RegisterInscriptionProofService } from "@application/services/register-inscription-proof.service";
@@ -15,14 +16,17 @@ import { RegisterScopeFourService } from "@application/services/register-scope-f
 import { RegisterScopeFiveService } from "@application/services/register-scope-five.service";
 import { RegisterScopeTenService } from "@application/services/register-scope-ten.service";
 import { RegisterScopeThirteenService } from "@application/services/register-scope-thirteen.service";
+import { RegisterScopeHundredService } from "@application/services/register-scope-hundred.service";
 import { GenericService } from "@application/services/generic.service";
 import { WsfecredService } from "@application/services/wsfecred.service";
 import { WsfexService } from "@application/services/wsfex.service";
 import { WsctService } from "@application/services/wsct.service";
+import { WscdcService } from "@application/services/wscdc.service";
 import { GenericRepository } from "@infrastructure/repositories/generic/generic-repository";
 import { FecredRepository } from "@infrastructure/repositories/fecred/fecred.repository";
 import { FexRepository } from "@infrastructure/repositories/fex/fex.repository";
 import { CtRepository } from "@infrastructure/repositories/ct/ct.repository";
+import { CdcRepository } from "@infrastructure/repositories/cdc/cdc.repository";
 import { ITicketStoragePort } from "@application/ports/storage";
 
 jest.mock("std-env", () => ({
@@ -54,6 +58,9 @@ jest.mock(
   "@infrastructure/repositories/register/register-scope-thirteen.repository",
 );
 jest.mock(
+  "@infrastructure/repositories/register/register-scope-hundred.repository",
+);
+jest.mock(
   "@infrastructure/repositories/register/register-inscription-proof.repository",
 );
 jest.mock("@application/services/electronic-billing.service");
@@ -66,14 +73,17 @@ jest.mock("@application/services/register-scope-ten.service");
 jest.mock(
   "@application/services/register-scope-thirteen.service",
 );
+jest.mock("@application/services/register-scope-hundred.service");
 jest.mock("@application/services/generic.service");
 jest.mock("@application/services/wsfecred.service");
 jest.mock("@application/services/wsfex.service");
 jest.mock("@application/services/wsct.service");
+jest.mock("@application/services/wscdc.service");
 jest.mock("@infrastructure/repositories/generic/generic-repository");
 jest.mock("@infrastructure/repositories/fecred/fecred.repository");
 jest.mock("@infrastructure/repositories/fex/fex.repository");
 jest.mock("@infrastructure/repositories/ct/ct.repository");
+jest.mock("@infrastructure/repositories/cdc/cdc.repository");
 
 // Cast mocks to their mocked versions for type-safe access
 const MockedFileSystemTicketStorage =
@@ -104,6 +114,10 @@ const MockedRegisterScopeThirteenRepository =
   RegisterScopeThirteenRepository as jest.MockedClass<
     typeof RegisterScopeThirteenRepository
   >;
+const MockedRegisterScopeHundredRepository =
+  RegisterScopeHundredRepository as jest.MockedClass<
+    typeof RegisterScopeHundredRepository
+  >;
 const MockedRegisterInscriptionProofRepository =
   RegisterInscriptionProofRepository as jest.MockedClass<
     typeof RegisterInscriptionProofRepository
@@ -124,6 +138,10 @@ const MockedRegisterScopeThirteenService =
   RegisterScopeThirteenService as jest.MockedClass<
     typeof RegisterScopeThirteenService
   >;
+const MockedRegisterScopeHundredService =
+  RegisterScopeHundredService as jest.MockedClass<
+    typeof RegisterScopeHundredService
+  >;
 const MockedGenericService = GenericService as jest.MockedClass<
   typeof GenericService
 >;
@@ -132,6 +150,9 @@ const MockedWsfecredService = WsfecredService as jest.MockedClass<
 >;
 const MockedWsfexService = WsfexService as jest.MockedClass<typeof WsfexService>;
 const MockedWsctService = WsctService as jest.MockedClass<typeof WsctService>;
+const MockedWscdcService = WscdcService as jest.MockedClass<
+  typeof WscdcService
+>;
 const MockedGenericRepository = GenericRepository as jest.MockedClass<
   typeof GenericRepository
 >;
@@ -140,6 +161,9 @@ const MockedFecredRepository = FecredRepository as jest.MockedClass<
 >;
 const MockedFexRepository = FexRepository as jest.MockedClass<typeof FexRepository>;
 const MockedCtRepository = CtRepository as jest.MockedClass<typeof CtRepository>;
+const MockedCdcRepository = CdcRepository as jest.MockedClass<
+  typeof CdcRepository
+>;
 
 describe("Arca", () => {
   const mockContext: Context = {
@@ -174,6 +198,9 @@ describe("Arca", () => {
     MockedRegisterScopeThirteenRepository.mockImplementation(
       () => ({}) as RegisterScopeThirteenRepository,
     );
+    MockedRegisterScopeHundredRepository.mockImplementation(
+      () => ({}) as RegisterScopeHundredRepository,
+    );
     MockedRegisterInscriptionProofRepository.mockImplementation(
       () => ({}) as RegisterInscriptionProofRepository,
     );
@@ -196,16 +223,21 @@ describe("Arca", () => {
     MockedRegisterScopeThirteenService.mockImplementation(
       () => ({}) as RegisterScopeThirteenService,
     );
+    MockedRegisterScopeHundredService.mockImplementation(
+      () => ({}) as RegisterScopeHundredService,
+    );
     MockedGenericRepository.mockImplementation(
       () => ({}) as GenericRepository,
     );
     MockedFecredRepository.mockImplementation(() => ({}) as FecredRepository);
     MockedFexRepository.mockImplementation(() => ({}) as FexRepository);
     MockedCtRepository.mockImplementation(() => ({}) as CtRepository);
+    MockedCdcRepository.mockImplementation(() => ({}) as CdcRepository);
     MockedGenericService.mockImplementation(() => ({}) as GenericService);
     MockedWsfecredService.mockImplementation(() => ({}) as WsfecredService);
     MockedWsfexService.mockImplementation(() => ({}) as WsfexService);
     MockedWsctService.mockImplementation(() => ({}) as WsctService);
+    MockedWscdcService.mockImplementation(() => ({}) as WscdcService);
   });
 
   describe("constructor", () => {
@@ -219,6 +251,7 @@ describe("Arca", () => {
       expect(MockedRegisterScopeFiveRepository).toHaveBeenCalled();
       expect(MockedRegisterScopeTenRepository).toHaveBeenCalled();
       expect(MockedRegisterScopeThirteenRepository).toHaveBeenCalled();
+      expect(MockedRegisterScopeHundredRepository).toHaveBeenCalled();
       expect(MockedRegisterInscriptionProofRepository).toHaveBeenCalled();
       expect(MockedElectronicBillingService).toHaveBeenCalled();
       expect(MockedRegisterInscriptionProofService).toHaveBeenCalled();
@@ -226,14 +259,17 @@ describe("Arca", () => {
       expect(MockedRegisterScopeFiveService).toHaveBeenCalled();
       expect(MockedRegisterScopeTenService).toHaveBeenCalled();
       expect(MockedRegisterScopeThirteenService).toHaveBeenCalled();
+      expect(MockedRegisterScopeHundredService).toHaveBeenCalled();
       expect(MockedGenericRepository).toHaveBeenCalled();
       expect(MockedFecredRepository).toHaveBeenCalled();
       expect(MockedFexRepository).toHaveBeenCalled();
       expect(MockedCtRepository).toHaveBeenCalled();
+      expect(MockedCdcRepository).toHaveBeenCalled();
       expect(MockedGenericService).toHaveBeenCalled();
       expect(MockedWsfecredService).toHaveBeenCalled();
       expect(MockedWsfexService).toHaveBeenCalled();
       expect(MockedWsctService).toHaveBeenCalled();
+      expect(MockedWscdcService).toHaveBeenCalled();
     });
 
     it("should create FileSystemTicketStorage with correct parameters", () => {
@@ -324,6 +360,9 @@ describe("Arca", () => {
       expect(MockedRegisterScopeThirteenRepository).toHaveBeenCalledWith(
         expectedRepoConfig,
       );
+      expect(MockedRegisterScopeHundredRepository).toHaveBeenCalledWith(
+        expectedRepoConfig,
+      );
       expect(MockedRegisterInscriptionProofRepository).toHaveBeenCalledWith(
         expectedRepoConfig,
       );
@@ -342,6 +381,7 @@ describe("Arca", () => {
       expect(MockedGenericRepository).toHaveBeenCalledWith(expectedSoapConfig);
       expect(MockedFecredRepository).toHaveBeenCalledWith(expectedSoapConfig);
       expect(MockedFexRepository).toHaveBeenCalledWith(expectedSoapConfig);
+      expect(MockedCdcRepository).toHaveBeenCalledWith(expectedSoapConfig);
     });
 
     it("should create Arca instance with production true", () => {
@@ -358,6 +398,25 @@ describe("Arca", () => {
         expect.objectContaining({ production: true }),
       );
     });
+
+    it("should pass onEvent to WSAA and to every service repository", () => {
+      const onEvent = jest.fn();
+
+      new Arca({ ...mockContext, onEvent });
+
+      expect(MockedAuthRepository).toHaveBeenCalledWith(
+        expect.objectContaining({ onEvent }),
+      );
+      expect(MockedElectronicBillingRepository).toHaveBeenCalledWith(
+        expect.objectContaining({ onEvent }),
+      );
+      expect(MockedRegisterScopeFiveRepository).toHaveBeenCalledWith(
+        expect.objectContaining({ onEvent }),
+      );
+      expect(MockedGenericRepository).toHaveBeenCalledWith(
+        expect.objectContaining({ onEvent }),
+      );
+    });
   });
 
   describe("getters", () => {
@@ -369,10 +428,12 @@ describe("Arca", () => {
       scopeFive: {} as RegisterScopeFiveService,
       scopeTen: {} as RegisterScopeTenService,
       scopeThirteen: {} as RegisterScopeThirteenService,
+      scopeHundred: {} as RegisterScopeHundredService,
       generic: {} as GenericService,
       wsfecred: {} as WsfecredService,
       wsfex: {} as WsfexService,
       wsct: {} as WsctService,
+      wscdc: {} as WscdcService,
     };
 
     beforeEach(() => {
@@ -388,10 +449,14 @@ describe("Arca", () => {
       MockedRegisterScopeThirteenService.mockReturnValue(
         mockServices.scopeThirteen,
       );
+      MockedRegisterScopeHundredService.mockReturnValue(
+        mockServices.scopeHundred,
+      );
       MockedGenericService.mockReturnValue(mockServices.generic);
       MockedWsfecredService.mockReturnValue(mockServices.wsfecred);
       MockedWsfexService.mockReturnValue(mockServices.wsfex);
       MockedWsctService.mockReturnValue(mockServices.wsct);
+      MockedWscdcService.mockReturnValue(mockServices.wscdc);
 
       arca = new Arca(mockContext);
     });
@@ -426,6 +491,12 @@ describe("Arca", () => {
       );
     });
 
+    it("should return registerScopeHundredService", () => {
+      expect(arca.registerScopeHundredService).toBe(
+        mockServices.scopeHundred,
+      );
+    });
+
     it("should return genericService", () => {
       expect(arca.genericService).toBe(mockServices.generic);
     });
@@ -440,6 +511,10 @@ describe("Arca", () => {
 
     it("should return wsctService", () => {
       expect(arca.wsctService).toBe(mockServices.wsct);
+    });
+
+    it("should return wscdcService", () => {
+      expect(arca.wscdcService).toBe(mockServices.wscdc);
     });
   });
 

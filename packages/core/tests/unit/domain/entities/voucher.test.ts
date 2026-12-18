@@ -342,7 +342,7 @@ describe("Voucher Entity", () => {
       expect(voucher.isTypeB()).toBe(false);
     });
 
-    it("should treat Factura M (type 51) as class M", () => {
+    it("should treat type 51 (ex Factura M, RG 5762/2025) as class M", () => {
       const facturaM: IVoucher = {
         ...data,
         CbteTipo: VoucherTypes.FACTURA_M,
@@ -358,7 +358,7 @@ describe("Voucher Entity", () => {
       expect(voucher.isTypeC()).toBe(false);
     });
 
-    it("should treat Recibo M (type 54) as class M", () => {
+    it("should treat type 54 (ex Recibo M, RG 5762/2025) as class M", () => {
       const reciboM: IVoucher = {
         ...data,
         CbteTipo: VoucherTypes.RECIBO_M,
