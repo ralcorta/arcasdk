@@ -92,6 +92,38 @@ describe("soap-to-dto.mapper", () => {
       expect(mapVoucherInfo({ ResultGet: undefined })).toBeNull();
     });
 
+    const invoice = { Tipo: 6, PtoVta: 1, Nro: 9 };
+
+    it("should normalize a single associated voucher to an array", () => {
+      const result = mapVoucherInfo({
+        ResultGet: { CbtesAsoc: { CbteAsoc: invoice } },
+      });
+      expect(result?.cbtesAsoc).toStrictEqual([invoice]);
+    });
+
+    it("should preserve an explicitly empty list", () => {
+      const result = mapVoucherInfo({
+        ResultGet: { CbtesAsoc: { CbteAsoc: [] } },
+      });
+      expect(result?.cbtesAsoc).toEqual([]);
+    });
+
+    it.each([
+      undefined,
+      null,
+      {},
+      { CbteAsoc: null },
+      { CbteAsoc: [invoice, null] },
+      { CbteAsoc: [invoice, { Tipo: 6, PtoVta: 1 }] },
+      { CbteAsoc: { ...invoice, Nro: 1.5 } },
+    ])("should omit unavailable or incomplete references (%j)", (CbtesAsoc) => {
+      const result = mapVoucherInfo({
+        ResultGet: { Resultado: "A", ImpTotal: 968, CbtesAsoc },
+      });
+      expect(result).not.toHaveProperty("cbtesAsoc");
+      expect(result).toMatchObject({ resultado: "A", impTotal: 968 });
+    });
+
     it("should map ResultGet fields to domain VoucherInfo", () => {
       const result = mapVoucherInfo({
         ResultGet: {

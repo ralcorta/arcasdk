@@ -3,6 +3,7 @@ import {
   SalesPoint,
   LastVoucher,
   VoucherInfo,
+  AssociatedVoucher,
   AliquotType,
   ParameterType,
   IvaReceptorType,
@@ -71,6 +72,33 @@ export function mapLastVoucher(soapResult: {
   };
 }
 
+type SoapReference = Partial<AssociatedVoucher> | null;
+
+function mapAssociatedVouchers(
+  value: SoapReference | SoapReference[] | undefined,
+): AssociatedVoucher[] | undefined {
+  if (value == null) return undefined;
+
+  const references: AssociatedVoucher[] = [];
+  for (const item of Array.isArray(value) ? value : [value]) {
+    // Never present a partial list as all the invoices associated with a note.
+    if (!item) return undefined;
+    const { Tipo, PtoVta, Nro, Cuit, CbteFch } = item;
+    if (!positiveInteger(Tipo) || !positiveInteger(PtoVta) || !positiveInteger(Nro)) {
+      return undefined;
+    }
+    const ref: AssociatedVoucher = { Tipo, PtoVta, Nro };
+    if (Cuit) ref.Cuit = Cuit;
+    if (CbteFch) ref.CbteFch = CbteFch;
+    references.push(ref);
+  }
+  return references;
+}
+
+function positiveInteger(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
 /**
  * Map SOAP voucher info to Domain VoucherInfo
  * Handles special case: Observaciones?.Obs?.[0]?.Msg -> observaciones (flattened)
@@ -97,6 +125,7 @@ export function mapVoucherInfo(soapResult: {
     ImpTrib?: number;
     MonId?: string;
     MonCotiz?: number;
+    CbtesAsoc?: { CbteAsoc?: SoapReference | SoapReference[] } | null;
   };
 }): VoucherInfo | null {
   if (!soapResult.ResultGet) {
@@ -104,7 +133,9 @@ export function mapVoucherInfo(soapResult: {
   }
 
   const result = soapResult.ResultGet;
+  const cbtesAsoc = mapAssociatedVouchers(result.CbtesAsoc?.CbteAsoc);
   return {
+    ...(cbtesAsoc !== undefined && { cbtesAsoc }),
     codAutorizacion: result.CodAutorizacion,
     emisionTipo: result.EmisionTipo,
     fchVto: result.FchVto,

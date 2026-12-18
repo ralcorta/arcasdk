@@ -745,6 +745,32 @@ describe("ElectronicBillingRepository", () => {
       });
     });
 
+    it("should return both invoices associated with an authorized credit note", async () => {
+      const refs = [
+        { Tipo: 1, PtoVta: 1, Nro: 101, Cuit: "20000000001", CbteFch: "20261001" },
+        { Tipo: 1, PtoVta: 1, Nro: 102 },
+      ];
+      mockSoapClient.FECompConsultarAsync.mockResolvedValue([
+        {
+          FECompConsultarResult: {
+            ResultGet: {
+              Resultado: "A",
+              CodAutorizacion: "12345678901234",
+              ImpTotal: 968,
+              CbtesAsoc: { CbteAsoc: refs },
+            },
+          },
+        },
+      ] as never);
+
+      expect(await repository.getVoucherInfo(7, 1, 3)).toMatchObject({
+        resultado: "A",
+        codAutorizacion: "12345678901234",
+        impTotal: 968,
+        cbtesAsoc: refs,
+      });
+    });
+
     it("should return mapped voucher info when ResultGet is present", async () => {
       mockSoapClient.FECompConsultarAsync.mockResolvedValue([
         {
