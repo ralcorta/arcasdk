@@ -35,7 +35,7 @@ describe("qr.utils", () => {
   describe("buildArcaQrUrl", () => {
     it("should return a valid ARCA QR URL", () => {
       const url = buildArcaQrUrl(baseData);
-      expect(url).toContain("https://www.afip.gob.ar/fe/qr/?p=");
+      expect(url.startsWith("https://www.arca.gob.ar/fe/qr/?p=")).toBe(true);
     });
 
     it("should encode correct data in base64", () => {
