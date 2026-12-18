@@ -215,7 +215,8 @@ if (lastVoucher.cbteNro !== undefined) {
 Recupera los datos de un comprobante ya emitido.
 
 ```ts
-const voucherInfo = await arca.electronicBillingService.getVoucherInfo(1, 1, 6);
+// Nota de crédito A N.º 7 del punto de venta 1
+const voucherInfo = await arca.electronicBillingService.getVoucherInfo(7, 1, 3);
 // getVoucherInfo(nroComprobante, puntoVenta, tipoComprobante)
 
 const arcaErrors = voucherInfo?.errors?.err ?? [];
@@ -228,11 +229,25 @@ if (notFound) {
   console.log("ARCA rechazó la consulta:", arcaErrors);
 } else if (voucherInfo?.codAutorizacion) {
   console.log("Datos del comprobante:", voucherInfo);
+  if (voucherInfo.cbtesAsoc !== undefined) {
+    for (const { Tipo, PtoVta, Nro } of voucherInfo.cbtesAsoc) {
+      console.log("Comprobante asociado:", Tipo, PtoVta, Nro);
+    }
+  }
 } else {
   // respuesta vacía (sin ResultGet ni Errors)
   console.log("Sin datos ni errores de ARCA.");
 }
 ```
+
+`cbtesAsoc` contiene las referencias devueltas por ARCA en el orden recibido,
+incluso si hay una sola. Cada referencia incluye `Tipo`, `PtoVta` y `Nro`, y puede
+incluir `Cuit` y `CbteFch`. El importe total corresponde a la nota de crédito.
+ARCA no detalla cuánto se aplica a cada factura.
+
+Una lista explícitamente vacía se conserva como `[]`. Si ARCA omite el campo
+o alguna referencia está incompleta, se omite `cbtesAsoc`. En ese caso no se
+puede inferir que el comprobante carezca de asociaciones.
 
 ::: tip
 `null` ya no significa “no existe”. Cuando el comprobante no está en ARCA (error **602**) o el request es inválido (**10202**, **10204**, …), `getVoucherInfo` devuelve `{ errors }` para poder distinguirlos. Solo vuelve `null` si la respuesta no trae `ResultGet` ni `Errors`.

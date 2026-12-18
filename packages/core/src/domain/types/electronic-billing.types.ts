@@ -12,6 +12,14 @@ export interface LastVoucher {
   ptoVta: number;
 }
 
+export interface AssociatedVoucher {
+  Tipo: number;
+  PtoVta: number;
+  Nro: number;
+  Cuit?: string;
+  CbteFch?: string;
+}
+
 export interface VoucherInfo {
   codAutorizacion?: string;
   emisionTipo?: string;
@@ -33,6 +41,8 @@ export interface VoucherInfo {
   impTrib?: number;
   monId?: string;
   monCotiz?: number;
+  /** Referencias informadas por FECompConsultar. Se omite si faltan datos. */
+  cbtesAsoc?: AssociatedVoucher[];
 }
 
 export interface ParameterType {
