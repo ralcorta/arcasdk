@@ -386,6 +386,19 @@ describe("AuthRepository", () => {
     });
   });
 
+  const alreadyAuthenticated = Object.assign(
+    new Error(
+      "ns1:coe.alreadyAuthenticated: El CEE ya posee un TA valido para el acceso al WSN solicitado",
+    ),
+    {
+      root: {
+        Envelope: {
+          Body: { Fault: { faultcode: "ns1:coe.alreadyAuthenticated" } },
+        },
+      },
+    },
+  );
+
   describe("concurrent logins", () => {
     const loginResponse = [
       { loginCmsReturn: "<xml>response</xml>" },
@@ -464,21 +477,66 @@ describe("AuthRepository", () => {
         adapter.requestLogin(ArcaServiceNames.WSFE),
       ).resolves.toBeInstanceOf(AccessTicket);
     });
+
+    it("should share a recovered ticket with concurrent waiters", async () => {
+      const storedTicket = AccessTicket.create(mockLoginCredentials);
+      mockSoapClientInstance.call.mockRejectedValue(alreadyAuthenticated);
+      mockTicketStorage.get
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(storedTicket);
+      adapter = new AuthRepository({
+        ...config,
+        ticketStorage: mockTicketStorage,
+      });
+
+      const tickets = await Promise.all([
+        adapter.requestLogin(ArcaServiceNames.WSFE),
+        adapter.requestLogin(ArcaServiceNames.WSFE),
+        adapter.requestLogin(ArcaServiceNames.WSFE),
+      ]);
+
+      expect(mockSoapClientInstance.call).toHaveBeenCalledTimes(1);
+      // one performLogin: storage miss + recovery re-read
+      expect(mockTicketStorage.get).toHaveBeenCalledTimes(2);
+      expect(tickets[0]).toBe(storedTicket);
+      expect(tickets[1]).toBe(tickets[0]);
+      expect(tickets[2]).toBe(tickets[0]);
+      expect(mockTicketStorage.save).not.toHaveBeenCalled();
+    });
+
+    it("should share the alreadyAuthenticated fault with concurrent waiters", async () => {
+      mockSoapClientInstance.call.mockRejectedValue(alreadyAuthenticated);
+      mockTicketStorage.get.mockResolvedValue(null);
+      adapter = new AuthRepository({
+        ...config,
+        ticketStorage: mockTicketStorage,
+      });
+
+      const results = await Promise.allSettled([
+        adapter.requestLogin(ArcaServiceNames.WSFE),
+        adapter.requestLogin(ArcaServiceNames.WSFE),
+        adapter.requestLogin(ArcaServiceNames.WSFE),
+      ]);
+
+      expect(mockSoapClientInstance.call).toHaveBeenCalledTimes(1);
+      // one performLogin: storage miss + failed recovery re-read
+      expect(mockTicketStorage.get).toHaveBeenCalledTimes(2);
+      expect(results.every((result) => result.status === "rejected")).toBe(
+        true,
+      );
+      expect(
+        results.map((result) =>
+          result.status === "rejected" ? result.reason : null,
+        ),
+      ).toEqual([
+        alreadyAuthenticated,
+        alreadyAuthenticated,
+        alreadyAuthenticated,
+      ]);
+    });
   });
 
   describe("coe.alreadyAuthenticated", () => {
-    const alreadyAuthenticated = Object.assign(
-      new Error(
-        "ns1:coe.alreadyAuthenticated: El CEE ya posee un TA valido para el acceso al WSN solicitado",
-      ),
-      {
-        root: {
-          Envelope: {
-            Body: { Fault: { faultcode: "ns1:coe.alreadyAuthenticated" } },
-          },
-        },
-      },
-    );
 
     beforeEach(() => {
       mockSoapClientInstance.createClient.mockResolvedValue({} as Client);
@@ -503,6 +561,54 @@ describe("AuthRepository", () => {
       expect(mockTicketStorage.save).not.toHaveBeenCalled();
     });
 
+    it("should recover from storage when onEvent is set", async () => {
+      const client = Object.assign(new EventEmitter(), {
+        lastEndpoint: "https://wsaahomo.afip.gov.ar/ws/services/LoginCms",
+      });
+      const storedTicket = AccessTicket.create(mockLoginCredentials);
+      const events: ArcaEvent[] = [];
+      mockSoapClientInstance.createClient.mockResolvedValue(
+        client as unknown as Client,
+      );
+      mockSoapClientInstance.call.mockImplementation(
+        async (_client, _method, _params, options) => {
+          client.emit(
+            "request",
+            "<loginCms><in0>signed-tra</in0></loginCms>",
+            (options as { exchangeId: string }).exchangeId,
+          );
+          throw alreadyAuthenticated;
+        },
+      );
+      mockTicketStorage.get
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(storedTicket);
+
+      adapter = new AuthRepository({
+        ...config,
+        ticketStorage: mockTicketStorage,
+        onEvent: (event) => events.push(event),
+      });
+
+      const result = await adapter.login(ArcaServiceNames.WSFE);
+
+      expect(result).toBe(storedTicket);
+      expect(mockTicketStorage.get).toHaveBeenCalledTimes(3);
+      expect(mockTicketStorage.save).not.toHaveBeenCalled();
+      expect(mockSoapClientInstance.call).toHaveBeenCalledWith(
+        client,
+        "loginCmsAsync",
+        { in0: "signed-tra" },
+        expect.objectContaining({ exchangeId: expect.any(String) }),
+      );
+      expect(events.map((e) => [e.type, e.service, e.method])).toEqual([
+        ["request", "wsaa", "loginCms"],
+        ["error", "wsaa", "loginCms"],
+      ]);
+      expect(events[1]).toMatchObject({ error: alreadyAuthenticated });
+    });
+
     it("should rethrow the fault when the storage has no valid ticket", async () => {
       mockTicketStorage.get.mockResolvedValue(null);
       adapter = new AuthRepository({
@@ -513,6 +619,37 @@ describe("AuthRepository", () => {
       await expect(adapter.login(ArcaServiceNames.WSFE)).rejects.toBe(
         alreadyAuthenticated,
       );
+      // login + performLogin + recovery re-read
+      expect(mockTicketStorage.get).toHaveBeenCalledTimes(3);
+    });
+
+    it("should rethrow the fault when storage only has an expired ticket", async () => {
+      const expiredTicket = AccessTicket.create({
+        header: [
+          mockLoginCredentials.header[0],
+          {
+            ...mockLoginCredentials.header[1],
+            expirationtime: new Date(Date.now() - MS_PER_DAY).toISOString(),
+          },
+        ],
+        credentials: mockLoginCredentials.credentials,
+      });
+      expect(expiredTicket.isExpired()).toBe(true);
+      mockTicketStorage.get
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(expiredTicket);
+      adapter = new AuthRepository({
+        ...config,
+        ticketStorage: mockTicketStorage,
+      });
+
+      await expect(adapter.login(ArcaServiceNames.WSFE)).rejects.toBe(
+        alreadyAuthenticated,
+      );
+      // recovery re-read ran and rejected the expired ticket
+      expect(mockTicketStorage.get).toHaveBeenCalledTimes(3);
+      expect(mockTicketStorage.save).not.toHaveBeenCalled();
     });
 
     it("should rethrow the fault when there is no storage", async () => {
