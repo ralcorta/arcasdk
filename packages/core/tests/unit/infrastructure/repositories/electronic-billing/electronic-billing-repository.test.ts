@@ -341,6 +341,7 @@ describe("ElectronicBillingRepository", () => {
                 Compradores: undefined,
                 Opcionales: undefined,
                 CAEA: "12345678901234",
+                CbteFchHsGen: undefined,
                 PeriodoAsoc: undefined,
               },
             ],
@@ -348,6 +349,70 @@ describe("ElectronicBillingRepository", () => {
         },
         ...expectedAuth,
       });
+    });
+
+    it("should propagate CbteFchHsGen on the CAEA informative request", async () => {
+      mockSoapClient.FECAEARegInformativoAsync.mockResolvedValue([
+        {
+          FECAEARegInformativoResult: {
+            FeDetResp: {
+              FECAEADetResponse: [
+                {
+                  CAEA: "12345678901234",
+                  Concepto: 1,
+                  DocTipo: 80,
+                  DocNro: 20111111112,
+                  CbteDesde: 1,
+                  CbteHasta: 1,
+                  CbteFch: "20231001",
+                  Resultado: "A",
+                },
+              ],
+            },
+          },
+        },
+      ] as never);
+
+      const mockVoucher = {
+        toDTO: jest.fn().mockReturnValue({
+          CantReg: 1,
+          Concepto: 1,
+          DocTipo: 80,
+          DocNro: 20111111112,
+          CbteDesde: 1,
+          CbteHasta: 1,
+          CbteFch: "20231001",
+          CbteFchHsGen: "20231001154530",
+          ImpTotal: 121,
+          ImpTotConc: 0,
+          ImpNeto: 100,
+          ImpOpEx: 0,
+          ImpIVA: 21,
+          ImpTrib: 0,
+          MonId: "PES",
+          MonCotiz: 1,
+          CondicionIVAReceptorId: 1,
+          PtoVta: 1,
+          CbteTipo: 1,
+        } as IVoucherData),
+      } as never;
+
+      await repository.informCaeaUsage(mockVoucher, "12345678901234");
+
+      expect(mockSoapClient.FECAEARegInformativoAsync).toHaveBeenCalledWith(
+        expect.objectContaining({
+          FeCAEARegInfReq: expect.objectContaining({
+            FeDetReq: {
+              FECAEADetRequest: [
+                expect.objectContaining({
+                  CAEA: "12345678901234",
+                  CbteFchHsGen: "20231001154530",
+                }),
+              ],
+            },
+          }),
+        }),
+      );
     });
   });
 

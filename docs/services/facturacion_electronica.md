@@ -27,6 +27,7 @@ El método principal para generar una factura y obtener el CAE.
 | `CbteDesde`  | number     | Número de comprobante desde                  |
 | `CbteHasta`  | number     | Número de comprobante hasta                  |
 | `CbteFch`    | string     | Fecha en formato `YYYYMMDD`                  |
+| `CbteFchHsGen` | string   | _(opcional / CAEA)_ Fecha-hora de generación por contingencia (`yyyymmddhhmiss`). Ver sección CAEA |
 | `ImpTotal`   | number     | Importe total. ARCA (10048) espera `ImpTotConc + ImpNeto + ImpOpEx + ImpTrib + ImpIVA` |
 | `ImpNeto`    | number     | Importe neto gravado                         |
 | `ImpIVA`     | number     | Importe IVA total                            |
@@ -344,7 +345,9 @@ const status = await arca.electronicBillingService.consultCaeaNoMovement(
 
 ### Informar comprobante con CAEA
 
-`informCaeaUsage` recibe el payload del comprobante (misma forma que `createVoucher`) más el código CAEA:
+`informCaeaUsage` recibe el payload del comprobante (misma forma que `createVoucher`) más el código CAEA.
+
+Para puntos de venta CAEA de **contingencia**, ARCA exige `CbteFchHsGen` (fecha-hora de generación, `yyyymmddhhmiss`, 14 dígitos). Si el PV no es de contingencia, no lo envíes (error 1442). Desde la [RG 5782](https://www.arca.gob.ar/ws/documentacion/manuales/manual-desarrollador-ARCA-COMPG.pdf) (vigencia 01/08/2026) todos los PV CAEA pasan a contingencia y el campo es obligatorio.
 
 ```ts
 const usage = await arca.electronicBillingService.informCaeaUsage(
@@ -358,6 +361,7 @@ const usage = await arca.electronicBillingService.informCaeaUsage(
     CbteDesde: 1,
     CbteHasta: 1,
     CbteFch: "20240615",
+    CbteFchHsGen: "20240615143022", // yyyymmddhhmiss — obligatorio en PV contingencia
     ImpTotal: 121,
     ImpTotConc: 0,
     ImpNeto: 100,
@@ -371,6 +375,13 @@ const usage = await arca.electronicBillingService.informCaeaUsage(
   caea,
 );
 ```
+
+::: tip Validaciones ARCA (`CbteFchHsGen`)
+- **1440**: PV de contingencia CAEA → el campo es obligatorio.
+- **1441**: formato inválido (debe ser `yyyymmddhhmiss`).
+- **1442**: PV que no es de contingencia → no informar el campo.
+- **1445**: `CbteFch` debe estar en N±5 (concepto 1) o N±10 (concepto 2/3) respecto de la fecha de `CbteFchHsGen`.
+:::
 
 ::: info Disponibilidad en homologación
 CAEA puede no estar habilitado para todos los periodos en testing. La respuesta incluye `errors` estructurados de AFIP cuando el código no está disponible.

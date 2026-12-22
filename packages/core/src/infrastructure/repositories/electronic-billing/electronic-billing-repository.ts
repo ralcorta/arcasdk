@@ -440,6 +440,7 @@ export class ElectronicBillingRepository
     const detRequest = {
       ...this.buildVoucherDetRequest(voucherData),
       CAEA: caea,
+      CbteFchHsGen: voucherData.CbteFchHsGen,
     };
 
     const typedDetRequest = this.useSoap12
