@@ -382,9 +382,11 @@ describe("InvoicePdfGenerator", () => {
         },
       });
       expect(html).toContain("Otros Tributos");
-      expect(html).toContain("Per./Ret. de Impuesto a las Ganancias");
-      expect(html).toContain("Per./Ret. Ingresos Brutos");
-      expect(html).toContain("Impuestos Municipales");
+      expect(html).toContain("Percepción IIBB");
+      expect(html).toContain("Percepción IVA");
+      expect(html).toContain("$ 2.775,00");
+      expect(html).toContain("$ 1.850,00");
+      expect(html).not.toContain("Per./Ret. de Impuesto a las Ganancias");
     });
 
     it("should generate with service dates", async () => {
@@ -696,7 +698,7 @@ describe("InvoicePdfGenerator", () => {
       expect(html).not.toContain("Subtotal s/IVA");
     });
 
-    it("should show Importe Neto Gravado in totals (not Subtotal)", () => {
+    it("should show Subtotal in totals (not Importe Neto Gravado)", () => {
       const html = InvoiceDocument({
         data: facturaC,
         options: {
@@ -706,7 +708,8 @@ describe("InvoicePdfGenerator", () => {
           copy: "ORIGINAL",
         },
       });
-      expect(html).toContain("Importe Neto Gravado:");
+      expect(html).toContain(">Subtotal<");
+      expect(html).not.toContain("Importe Neto Gravado:");
     });
 
     it("should NOT show Otros Tributos table", () => {
@@ -719,7 +722,7 @@ describe("InvoicePdfGenerator", () => {
           copy: "ORIGINAL",
         },
       });
-      expect(html).not.toContain("Otros Tributos");
+      expect(html).not.toContain("Otros Tributos</td>");
     });
 
     it("should NOT show IVA breakdown", () => {

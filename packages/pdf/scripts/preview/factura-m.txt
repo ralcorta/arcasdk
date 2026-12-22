@@ -1,0 +1,49 @@
+ORIGINAL
+Razón social:
+EMPRESA NUEVA DE PRUEBA S.A.
+Domicilio:
+Florida 300 - C1005ABA - CABA
+A
+COD.51
+FACTURA A
+OPERACIÓN SUJETA A RETENCIÓN
+Nro.:00001-00000003
+Fecha: 10/05/2026
+Condición frente al IVA: IVA Responsable Inscripto
+CUIT: 30-40156789-0
+Ingresos Brutos: 904-567890-1
+Fecha de Inicio de Actividades: 01/02/2026
+Apellido y nombre / Razón Social: DISTRIBUIDORA DE PRUEBA S.R.L.
+Domicilio: Av. Pellegrini 890 - S2000BFA - Rosario - Santa Fe
+CUIT: 30-80123456-7 Condición frente al IVA: IVA Responsable Inscripto Cond. Venta: Contado
+Cantidad 	Producto / Servicio 	Precio unit %Bonif. 	$ Bonif. 	%IVA 	Subtotal s/IVA
+1 unidades Servicio de limpieza industrial 	$ 200.000,00 	0% 	$ 0,00 	- 	$ 200.000,00
+Otros Tributos
+Descripción 	Detalle Alic. % 	Importe
+Per./Ret. de Impuesto a
+las Ganancias 	$ 0,00
+Per./Ret. de IVA 	$ 0,00
+Per./Ret. Ingresos
+Brutos $ 0,00
+Impuestos Internos 	$ 0,00
+Impuestos Municipales 	$ 0,00
+Importe Otros Tributos: 	$ 0,00
+Importe Neto Gravado: 	$ 200.000,00
+IVA 27%: 	$ 0,00
+IVA 21%: 	$ 0,00
+IVA 10.5%: 	$ 0,00
+IVA 5%: 	$ 0,00
+IVA 2.5%: 	$ 0,00
+IVA 0%: 	$ 0,00
+Importe Otros Tributos: 	$ 0,00
+Importe Total: 	$ 200.000,00
+Son PESOS ARGENTINOS (ARS) DOSCIENTOS MIL CON 00/100
+ARCAAGENCIA DE RECAUDACIÓN
+Y CONTROL ADUANERO
+Comprobante Autorizado
+Esta Administración Federal no se responsabiliza por los datos ingresados en el detalle de la operación.
+CAE N°: 72643218900040 Fecha de Vto. de CAE: 20/05/2026
+Pág. 1/1
+
+-- 1 of 1 --
+

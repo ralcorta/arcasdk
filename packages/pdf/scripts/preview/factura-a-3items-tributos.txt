@@ -1,0 +1,55 @@
+ORIGINAL
+Razón social:
+ESTUDIO CONTABLE DE PRUEBA
+Domicilio:
+Mitre 456 Piso 2 Of. C - C1036AAR - CABA
+contacto@estudio-prueba.com.ar
+A
+COD.1
+FACTURA A
+Nro.:00001-00000487
+Fecha: 01/05/2026
+Condición frente al IVA: IVA Responsable Inscripto
+CUIT: 30-70234567-8
+Ingresos Brutos: 903-223344-5
+Fecha de Inicio de Actividades: 01/03/2011
+Apellido y nombre / Razón Social: FARMACIA DE PRUEBA S.A.
+Domicilio: Bv. España 2300 - S2000DSR - Rosario - Santa Fe
+CUIT: 30-90187654-3 Condición frente al IVA: IVA Responsable Inscripto Cond. Venta: Cuenta Corriente - 30 días Vencimiento de pago:
+31/05/2026
+Período facturado: 01/04/2026 al 30/04/2026
+Cantidad 	Producto / Servicio 	Precio unit %Bonif. 	$ Bonif. 	%IVA 	Subtotal s/IVA
+1 unidades Honorarios profesionales - Liquidación
+de sueldos abril 2026 $ 320.000,00 	0% 	$ 0,00 	21% 	$ 320.000,00
+1 unidades Asesoramiento impositivo mensual 	$ 180.000,00 	10% $ 18.000,00 	21% 	$ 162.000,00
+1 unidades Certificación de balances 	$ 95.000,00 	0% 	$ 0,00 	10.5% 	$ 95.000,00
+Otros Tributos
+Descripción 	Detalle Alic. % 	Importe
+Per./Ret. de Impuesto a
+las Ganancias $ 0,00
+Per./Ret. de IVA 	$ 0,00
+Per./Ret. Ingresos
+Brutos $ 0,00
+Impuestos Internos 	$ 0,00
+Impuestos Municipales 	$ 0,00
+Importe Otros Tributos: 	$ 23.080,00
+Importe Neto Gravado: 	$ 577.000,00
+IVA 27%: 	$ 0,00
+IVA 21%: 	$ 101.220,00
+IVA 10.5%: 	$ 9.975,00
+IVA 5%: 	$ 0,00
+IVA 2.5%: 	$ 0,00
+IVA 0%: 	$ 0,00
+Importe Otros Tributos: 	$ 23.080,00
+Importe Total: 	$ 711.275,00
+Son PESOS ARGENTINOS (ARS) SETECIENTOS ONCE MIL DOSCIENTOS SETENTA
+Y CINCO CON 00/100
+ARCAAGENCIA DE RECAUDACIÓN
+Y CONTROL ADUANERO
+Comprobante Autorizado
+Esta Administración Federal no se responsabiliza por los datos ingresados en el detalle de la operación.
+CAE N°: 72643218900002 Fecha de Vto. de CAE: 11/05/2026
+Pág. 1/1
+
+-- 1 of 1 --
+

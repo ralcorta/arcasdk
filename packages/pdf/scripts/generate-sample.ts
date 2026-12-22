@@ -836,7 +836,7 @@ async function main() {
       destinoComprobante: "ESTADOS UNIDOS",
       formaPago: "Transferencia SWIFT - Moneda Extranjera",
       fechaPago: "20260610",
-      incoterms: "",
+      incoterms: "FOB",
       items: [
         {
           codigo: "0001",
@@ -886,6 +886,8 @@ async function main() {
       divisa: "USD - Dólar Estadounidense",
       destinoComprobante: "ESTADOS UNIDOS",
       formaPago: "Transferencia SWIFT - Moneda Extranjera",
+      fechaPago: "20260610",
+      incoterms: "FOB",
       cbtesAsociados: [
         { tipo: 19, puntoVenta: 3, numero: 12, fecha: "20260510" },
       ],
@@ -937,11 +939,13 @@ async function main() {
           unidadMedida: "unidades",
           precioUnitario: 200000,
           subtotal: 200000,
+          alicuotaIva: 21,
         },
       ],
       importeNetoGravado: 200000,
-      importeIva: 0,
-      importeTotal: 200000,
+      importeIva: 42000,
+      iva: [{ id: 5, descripcion: "21%", baseImponible: 200000, importe: 42000 }],
+      importeTotal: 242000,
       cae: "72643218900040",
       caeFechaVencimiento: "20260520",
     },

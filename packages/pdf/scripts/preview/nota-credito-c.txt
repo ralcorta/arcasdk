@@ -1,0 +1,33 @@
+ORIGINAL
+Razón social:
+MONOTRIBUTISTA DE PRUEBA
+Domicilio:
+Colón 780 - X5000JHJ - Córdoba
+C
+COD.13
+NOTA DE CRÉDITO C
+Nro.:00001-00000005
+Fecha: 08/05/2026
+Condición frente al IVA: Responsable Monotributo
+CUIT: 27-30123456-7
+Ingresos Brutos: Exento
+Fecha de Inicio de Actividades: 01/03/2020
+Apellido y nombre / Razón Social: DISTRIBUIDORA DE PRUEBA S.R.L.
+Domicilio: Av. Pellegrini 890 - S2000BFA - Rosario - Santa Fe
+CUIT: 30-80123456-7 Condición frente al IVA: IVA Responsable Inscripto Cond. Venta: Contado Vencimiento de pago: 15/05/2026
+Período facturado: 01/04/2026 al 30/04/2026
+Comprobantes asociados: FACTURA 00001-00000045 (08/05/2026)
+Cantidad 	Producto / Servicio 	Precio unit %Bonif. 	$ Bonif. 	Subtotal
+1 unidades Descuento por fidelidad 	$ 43.000,00 	0% 	$ 0,00 	$ 43.000,00
+Importe Neto Gravado: 	$ 43.000,00
+Importe Total: 	$ 43.000,00
+Son PESOS ARGENTINOS (ARS) CUARENTA Y TRES MIL CON 00/100
+ARCAAGENCIA DE RECAUDACIÓN
+Y CONTROL ADUANERO
+Comprobante Autorizado
+Esta Administración Federal no se responsabiliza por los datos ingresados en el detalle de la operación.
+CAE N°: 72643218900023 Fecha de Vto. de CAE: 18/05/2026
+Pág. 1/1
+
+-- 1 of 1 --
+

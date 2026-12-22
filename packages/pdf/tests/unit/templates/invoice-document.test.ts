@@ -660,24 +660,42 @@ describe("InvoiceDocument", () => {
     });
 
     describe("Factura C totals", () => {
-      it("should show Importe Neto Gravado", () => {
+      it("should show Subtotal instead of Importe Neto Gravado", () => {
         const data = makeInvoice({
           cbteLetra: "C",
           cbteTipo: 11,
           importeIva: 0,
         });
         const html = InvoiceDocument({ data, options: baseOptions });
-        expect(html).toContain("Importe Neto Gravado:");
+        expect(html).toContain(">Subtotal<");
+        expect(html).not.toContain("Importe Neto Gravado:");
       });
 
-      it("should NOT show Otros Tributos table", () => {
+      it("should show Importe Otros Tributos without the tributos table", () => {
         const data = makeInvoice({
           cbteLetra: "C",
           cbteTipo: 11,
           importeIva: 0,
+          importeTributos: 1500,
         });
         const html = InvoiceDocument({ data, options: baseOptions });
-        expect(html).not.toContain("Otros Tributos");
+        expect(html).toContain("Importe Otros Tributos:");
+        expect(html).toContain("$ 1.500,00");
+        expect(html).not.toContain("Otros Tributos</td>");
+      });
+
+      it("should keep Importe Neto Gravado on non-A/B/C/E letters", () => {
+        // Types 51–54 remap to A via legends; use an arbitrary letter to hit the fallback branch.
+        const data = makeInvoice({
+          cbteLetra: "X",
+          cbteTipo: 1,
+          importeIva: 0,
+        });
+        const html = InvoiceDocument({ data, options: baseOptions });
+        expect(html).toContain(
+          'totals-label">Importe Neto Gravado:</span>',
+        );
+        expect(html).not.toContain('totals-label">Subtotal:</span>');
       });
     });
 
@@ -718,26 +736,37 @@ describe("InvoiceDocument", () => {
       expect(html).not.toContain("Detalle de otros tributos");
     });
 
-    it("should render tributos table with fixed rows", () => {
+    it("should render each tributo from data with its amount", () => {
       const data = makeInvoice({
         tributos: [
           {
             id: 99,
-            descripcion: "Per./Ret. Ingresos Brutos",
+            descripcion: "Percepción IIBB CABA",
             baseImponible: 50000,
             alicuota: 3,
             importe: 1500,
           },
+          {
+            id: 6,
+            descripcion: "Percepción IVA",
+            baseImponible: 50000,
+            alicuota: 1,
+            importe: 500,
+          },
         ],
-        importeTributos: 1500,
+        importeTributos: 2000,
       });
       const html = InvoiceDocument({ data, options: baseOptions });
       expect(html).toContain("Otros Tributos");
-      expect(html).toContain("Per./Ret. Ingresos Brutos");
+      expect(html).toContain("Percepción IIBB CABA");
+      expect(html).toContain("Percepción IVA");
       expect(html).toContain("$ 1.500,00");
+      expect(html).toContain("$ 500,00");
+      expect(html).toContain("$ 2.000,00");
+      expect(html).not.toContain("Per./Ret. de Impuesto a las Ganancias");
     });
 
-    it("should show all 5 fixed tributo rows", () => {
+    it("should show all 5 placeholder tributo rows when none are provided", () => {
       const html = InvoiceDocument({
         data: makeInvoice(),
         options: baseOptions,
@@ -1025,12 +1054,12 @@ describe("InvoiceDocument", () => {
       expect(html).toContain("10/06/2026");
     });
 
-    it("should show Incoterms label", () => {
+    it("should omit Incoterms label when not provided", () => {
       const html = InvoiceDocument({
-        data: makeExportInvoice(),
+        data: makeExportInvoice({ incoterms: undefined }),
         options: baseOptions,
       });
-      expect(html).toContain("Incoterms:");
+      expect(html).not.toContain("Incoterms:");
     });
 
     it("should show export items table with Ítem column", () => {
@@ -1207,6 +1236,7 @@ describe("InvoiceDocument", () => {
       });
       const html = InvoiceDocument({ data, options: baseOptions });
       expect(html).toContain("$ 125.000,00");
+      expect(html).not.toContain("$ $");
     });
 
     it("should fallback to importeTotal * cotizacion when importeTotalPesos is not provided", () => {
@@ -1217,6 +1247,7 @@ describe("InvoiceDocument", () => {
       });
       const html = InvoiceDocument({ data, options: baseOptions });
       expect(html).toContain("$ 120.000,00");
+      expect(html).not.toContain("$ $");
     });
   });
 

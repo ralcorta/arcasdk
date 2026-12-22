@@ -1,0 +1,103 @@
+ORIGINAL
+Razón social:
+CONSTRUCTORA DE PRUEBA S.R.L.
+Domicilio:
+Ruta 7 Km 150 - M5500 - Mendoza
+A
+COD.1
+FACTURA A
+Nro.:00005-00000221
+Fecha: 09/05/2026
+Condición frente al IVA: IVA Responsable Inscripto
+CUIT: 30-60198765-4
+Ingresos Brutos: MZ-56789-0
+Fecha de Inicio de Actividades: 15/07/2009
+Apellido y nombre / Razón Social: DISTRIBUIDORA DE PRUEBA S.R.L.
+Domicilio: Av. Pellegrini 890 - S2000BFA - Rosario - Santa Fe
+CUIT: 30-80123456-7 Condición frente al IVA: IVA Responsable Inscripto Cond. Venta: Cuenta Corriente - 60 días
+Cantidad 	Producto / Servicio 	Precio unit %Bonif. 	$ Bonif. 	%IVA 	Subtotal s/IVA
+1 kg 	Insumo industrial tipo A-1 	$ 9.500,00 	5% 	$ 475,00 	10.5% 	$ 9.025,00
+2 litros 	Insumo industrial tipo B-2 	$ 17.000,00 	0% 	$ 0,00 	21% 	$ 34.000,00
+3 unidades Insumo industrial tipo C-3 	$ 24.500,00 	0% 	$ 0,00 	21% 	$ 73.500,00
+4 kg 	Insumo industrial tipo D-4 	$ 32.000,00 	0% 	$ 0,00 	21% 	$ 128.000,00
+5 litros 	Insumo industrial tipo E-5 	$ 39.500,00 	0% 	$ 0,00 	21% 	$ 197.500,00
+6 unidades Insumo industrial tipo F-6 	$ 47.000,00 	0% 	$ 0,00 	21% 	$ 282.000,00
+7 kg 	Insumo industrial tipo G-7 	$ 54.500,00 	0% 	$ 0,00 	10.5% 	$ 381.500,00
+8 litros 	Insumo industrial tipo H-8 	$ 62.000,00 	0% 	$ 0,00 	21% 	$ 496.000,00
+9 unidades Insumo industrial tipo I-9 	$ 69.500,00 	5% $ 31.275,00 	21% 	$ 594.225,00
+10 kg 	Insumo industrial tipo J-10 	$ 77.000,00 	0% 	$ 0,00 	21% 	$ 770.000,00
+1 litros 	Insumo industrial tipo K-11 	$ 84.500,00 	0% 	$ 0,00 	27% 	$ 84.500,00
+2 unidades Insumo industrial tipo L-12 	$ 92.000,00 	0% 	$ 0,00 	21% 	$ 184.000,00
+3 kg 	Insumo industrial tipo M-13 	$ 99.500,00 	0% 	$ 0,00 	10.5% 	$ 298.500,00
+4 litros 	Insumo industrial tipo N-14 	$ 107.000,00 	0% 	$ 0,00 	21% 	$ 428.000,00
+5 unidades Insumo industrial tipo O-15 	$ 114.500,00 	0% 	$ 0,00 	21% 	$ 572.500,00
+6 kg 	Insumo industrial tipo P-16 	$ 122.000,00 	0% 	$ 0,00 	21% 	$ 732.000,00
+7 litros 	Insumo industrial tipo Q-17 	$ 129.500,00 	5% $ 45.325,00 	21% 	$ 861.175,00
+8 unidades Insumo industrial tipo R-18 	$ 137.000,00 	0% 	$ 0,00 	21% 	$ 1.096.000,00
+9 kg 	Insumo industrial tipo S-19 	$ 144.500,00 	0% 	$ 0,00 	10.5% 	$ 1.300.500,00
+10 litros 	Insumo industrial tipo T-20 	$ 152.000,00 	0% 	$ 0,00 	21% 	$ 1.520.000,00
+1 unidades Insumo industrial tipo U-21 	$ 159.500,00 	0% 	$ 0,00 	27% 	$ 159.500,00
+2 kg 	Insumo industrial tipo V-22 	$ 167.000,00 	0% 	$ 0,00 	21% 	$ 334.000,00
+3 litros 	Insumo industrial tipo W-23 	$ 174.500,00 	0% 	$ 0,00 	21% 	$ 523.500,00
+4 unidades Insumo industrial tipo X-24 	$ 182.000,00 	0% 	$ 0,00 	21% 	$ 728.000,00
+5 kg 	Insumo industrial tipo Y-25 	$ 189.500,00 	5% $ 47.375,00 	10.5% 	$ 900.125,00
+6 litros 	Insumo industrial tipo Z-26 	$ 197.000,00 	0% 	$ 0,00 	21% 	$ 1.182.000,00
+7 unidades Insumo industrial tipo A-27 	$ 204.500,00 	0% 	$ 0,00 	21% 	$ 1.431.500,00
+8 kg 	Insumo industrial tipo B-28 	$ 212.000,00 	0% 	$ 0,00 	21% 	$ 1.696.000,00
+9 litros 	Insumo industrial tipo C-29 	$ 219.500,00 	0% 	$ 0,00 	21% 	$ 1.975.500,00
+10 unidades Insumo industrial tipo D-30 	$ 227.000,00 	0% 	$ 0,00 	21% 	$ 2.270.000,00
+Pág. 1/2
+
+-- 1 of 2 --
+
+1 kg 	Insumo industrial tipo E-31 	$ 234.500,00 	0% 	$ 0,00 	10.5% 	$ 234.500,00
+2 litros 	Insumo industrial tipo F-32 	$ 242.000,00 	0% 	$ 0,00 	21% 	$ 484.000,00
+3 unidades Insumo industrial tipo G-33 	$ 249.500,00 	5% $ 37.425,00 	21% 	$ 711.075,00
+4 kg 	Insumo industrial tipo H-34 	$ 257.000,00 	0% 	$ 0,00 	21% 	$ 1.028.000,00
+5 litros 	Insumo industrial tipo I-35 	$ 264.500,00 	0% 	$ 0,00 	21% 	$ 1.322.500,00
+6 unidades Insumo industrial tipo J-36 	$ 272.000,00 	0% 	$ 0,00 	21% 	$ 1.632.000,00
+7 kg 	Insumo industrial tipo K-37 	$ 279.500,00 	0% 	$ 0,00 	10.5% 	$ 1.956.500,00
+8 litros 	Insumo industrial tipo L-38 	$ 287.000,00 	0% 	$ 0,00 	21% 	$ 2.296.000,00
+9 unidades Insumo industrial tipo M-39 	$ 294.500,00 	0% 	$ 0,00 	21% 	$ 2.650.500,00
+10 kg 	Insumo industrial tipo N-40 	$ 302.000,00 	0% 	$ 0,00 	21% 	$ 3.020.000,00
+1 litros 	Insumo industrial tipo O-41 	$ 309.500,00 	5% $ 15.475,00 	27% 	$ 294.025,00
+2 unidades Insumo industrial tipo P-42 	$ 317.000,00 	0% 	$ 0,00 	21% 	$ 634.000,00
+3 kg 	Insumo industrial tipo Q-43 	$ 324.500,00 	0% 	$ 0,00 	10.5% 	$ 973.500,00
+4 litros 	Insumo industrial tipo R-44 	$ 332.000,00 	0% 	$ 0,00 	21% 	$ 1.328.000,00
+5 unidades Insumo industrial tipo S-45 	$ 339.500,00 	0% 	$ 0,00 	21% 	$ 1.697.500,00
+6 kg 	Insumo industrial tipo T-46 	$ 347.000,00 	0% 	$ 0,00 	21% 	$ 2.082.000,00
+7 litros 	Insumo industrial tipo U-47 	$ 354.500,00 	0% 	$ 0,00 	21% 	$ 2.481.500,00
+8 unidades Insumo industrial tipo V-48 	$ 362.000,00 	0% 	$ 0,00 	21% 	$ 2.896.000,00
+9 kg 	Insumo industrial tipo W-49 	$ 369.500,00 	5% $ 166.275,00 	10.5% 	$ 3.159.225,00
+10 litros 	Insumo industrial tipo X-50 	$ 377.000,00 	0% 	$ 0,00 	21% 	$ 3.770.000,00
+Otros Tributos
+Descripción 	Detalle Alic. % 	Importe
+Per./Ret. de Impuesto a
+las Ganancias $ 0,00
+Per./Ret. de IVA 	$ 0,00
+Per./Ret. Ingresos
+Brutos $ 0,00
+Impuestos Internos 	$ 0,00
+Impuestos Municipales 	$ 0,00
+Importe Otros Tributos: $ 1.117.877,00
+Importe Neto Gravado: 	$ 55.893.875,00
+IVA 27%: 	$ 145.267,00
+IVA 21%: 	$ 9.689.920,00
+IVA 10.5%: 	$ 967.404,00
+IVA 5%: 	$ 0,00
+IVA 2.5%: 	$ 0,00
+IVA 0%: 	$ 0,00
+Importe Otros Tributos: 	$ 1.117.877,00
+Importe Total: 	$ 67.814.343,00
+Son PESOS ARGENTINOS (ARS) SESENTA Y SIETE MILLONES OCHOCIENTOS
+CATORCE MIL TRESCIENTOS CUARENTA Y TRES CON 00/100
+ARCAAGENCIA DE RECAUDACIÓN
+Y CONTROL ADUANERO
+Comprobante Autorizado
+Esta Administración Federal no se responsabiliza por los datos ingresados en el detalle de la operación.
+CAE N°: 72643218900005 Fecha de Vto. de CAE: 19/05/2026
+Observaciones: OC #2026-1234 — Entrega en depósito Rosario
+Pág. 2/2
+
+-- 2 of 2 --
+
