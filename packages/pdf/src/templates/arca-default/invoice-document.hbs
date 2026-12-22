@@ -168,7 +168,7 @@
   <div class="receptor">
     <div class="receptor-row"><b>Apellido y nombre / Razón Social:</b> {{data.receptor.razonSocial}}</div>
     <div class="receptor-row"><b>Domicilio:</b> {{default data.receptor.domicilio "- -"}}</div>
-    <div class="receptor-row"><b>{{data.receptor.documentoTipo}}:</b> {{docNumber data.receptor.documentoNro}}&nbsp;&nbsp;&nbsp;&nbsp;<b>Condición frente al IVA:</b> {{data.receptor.condicionIva}}{{#if data.condicionVenta}}&nbsp;&nbsp;&nbsp;&nbsp;<b>Cond. Venta:</b> {{data.condicionVenta}}{{#if data.fechaVtoPago}} (Vencimiento: {{formatDate data.fechaVtoPago}}){{/if}}{{/if}}</div>
+    <div class="receptor-row"><b>{{data.receptor.documentoTipo}}:</b> {{docNumber data.receptor.documentoNro}}&nbsp;&nbsp;&nbsp;&nbsp;<b>Condición frente al IVA:</b> {{data.receptor.condicionIva}}{{#if data.condicionVenta}}&nbsp;&nbsp;&nbsp;&nbsp;<b>Cond. Venta:</b> {{data.condicionVenta}}{{/if}}{{#if data.fechaVtoPago}}&nbsp;&nbsp;&nbsp;&nbsp;<b>Vencimiento de pago:</b> {{formatDate data.fechaVtoPago}}{{/if}}</div>
     {{#if (and (gte data.concepto 2) (and data.fechaServicioDesde data.fechaServicioHasta))}}
     <div class="receptor-row"><b>Período facturado:</b> {{formatDate data.fechaServicioDesde}} al {{formatDate data.fechaServicioHasta}}</div>
     {{/if}}
