@@ -208,7 +208,7 @@ Guía detallada: [Facturación electrónica](/services/facturacion_electronica)
 | `getServerStatus()` | Estado de App/DB/Auth de WSFE |
 | `getSalesPoints()` | Puntos de venta habilitados |
 | `getLastVoucher(salesPoint, type)` | Último comprobante autorizado por PV y tipo |
-| `createVoucher(req)` | Emite comprobante y obtiene CAE (`IVoucher` → `CreateVoucherResultDto`) |
+| `createVoucher(req)` | Emite comprobante y obtiene CAE (`IVoucher` → `CreateVoucherResultDto`). No lanza si ARCA rechaza: chequear `resultado` / `cae` |
 | `createNextVoucher(req)` | Igual que `createVoucher` pero calcula número siguiente (`INextVoucher`) |
 | `createInvoice(req)` | Sinónimo de `createVoucher` |
 | `createNextInvoice(req)` | Sinónimo de `createNextVoucher` |

@@ -120,6 +120,18 @@ export class ElectronicBillingRepository
     return mapped ? { err: mapped } : undefined;
   }
 
+  private mapObservaciones(
+    observaciones:
+      | { Obs?: Array<{ Code?: number; Msg?: string }> }
+      | undefined,
+  ): Array<{ code: number; msg: string }> | undefined {
+    if (!observaciones?.Obs?.length) return undefined;
+    return observaciones.Obs.map((obs) => ({
+      code: obs.Code ?? 0,
+      msg: obs.Msg ?? "",
+    }));
+  }
+
   
   private buildVoucherDetRequest(voucherData: ReturnType<Voucher["toDTO"]>) {
     return {
@@ -225,6 +237,10 @@ export class ElectronicBillingRepository
       response: FECAESolicitarResult,
       cae,
       caeFchVto,
+      resultado:
+        detResponse?.Resultado ?? FECAESolicitarResult.FeCabResp?.Resultado,
+      observaciones: this.mapObservaciones(detResponse?.Observaciones),
+      errors: this.mapErrors(FECAESolicitarResult.Errors),
     };
   }
 

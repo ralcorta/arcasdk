@@ -64,8 +64,15 @@ try {
     ],
   });
 
-  console.log("CAE Asignado:", invoice.CAE);
-  console.log("Vencimiento CAE:", invoice.CAEFchVto);
+  // ARCA puede rechazar sin lanzar excepción: chequear resultado / cae
+  if (invoice.resultado !== "A" || !invoice.cae) {
+    throw new Error(
+      `Comprobante no autorizado: ${JSON.stringify(invoice.observaciones ?? invoice.errors)}`,
+    );
+  }
+
+  console.log("CAE Asignado:", invoice.cae);
+  console.log("Vencimiento CAE:", invoice.caeFchVto);
 } catch (error) {
   console.error("Error al facturar:", error.message);
 }
@@ -75,12 +82,9 @@ try {
 
 ```json
 {
-  "CAE": "74154876254185",
-  "CAEFchVto": "20240111",
-  "Resultado": "A",
-  "Reproceso": "N",
-  "PtoVta": 1,
-  "CbteTipo": 6
+  "cae": "74154876254185",
+  "caeFchVto": "20240111",
+  "resultado": "A"
 }
 ```
 

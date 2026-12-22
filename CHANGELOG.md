@@ -15,6 +15,7 @@
 
 ### 🩹 Fixes
 
+- expose `resultado`, `observaciones` and `errors` on `CreateVoucherResultDto` (additive) and document that `createVoucher` resolves with empty `cae` when ARCA rejects (`R`/`P`) instead of throwing ([#234](https://github.com/ralcorta/arcasdk/issues/234))
 - propagate `CbteFchHsGen` (`yyyymmddhhmiss`) on CAEA usage reports (`informCaeaUsage` / `FECAEARegInformativo`), required for contingency points of sale (ARCA 1440; mandatory for all CAEA PV from RG 5782) ([#228](https://github.com/ralcorta/arcasdk/issues/228))
 - share a single WSAA login between concurrent calls for the same service, and recover from `coe.alreadyAuthenticated` by re-reading the ticket storage, where another instance may have saved the ticket
 - `getVoucherInfo` returns the ARCA errors (`{ errors }`) instead of `null` when `FECompConsultar` answers without `ResultGet`, so a voucher that does not exist (602) can be told from an invalid request (10202, 10204); it still returns `null` when ARCA answers nothing at all. **Migration:** callers that treated any falsy/`null` result as “voucher not found” must now check `errors.err` for code `602` (see [Información de Comprobante](https://ralcorta.github.io/arcasdk/services/facturacion_electronica.html#informacion-de-comprobante))
