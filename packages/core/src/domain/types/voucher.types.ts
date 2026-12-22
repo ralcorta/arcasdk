@@ -58,6 +58,13 @@ export interface IVoucher {
   CbteDesde: number;
   CbteHasta: number;
   CbteFch: string;
+  /**
+   * Fecha-hora de generación del comprobante por contingencia (`yyyymmddhhmiss`, 14 dígitos).
+   * Solo aplica a `informCaeaUsage` (`FECAEARegInformativo`): obligatorio si el punto de venta
+   * es CAEA de contingencia (error 1440); no informar si el PV no es de contingencia (1442).
+   * Desde RG 5782 (01/08/2026) todos los PV CAEA pasan a contingencia y el campo es obligatorio.
+   */
+  CbteFchHsGen?: string;
   ImpTotal: number;
   ImpTotConc: number;
   ImpNeto: number;
