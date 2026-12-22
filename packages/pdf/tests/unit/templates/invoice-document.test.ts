@@ -437,7 +437,27 @@ describe("InvoiceDocument", () => {
         data: makeInvoice(),
         options: baseOptions,
       });
-      expect(html).toContain("$ 5.000,00");
+      expect(html).toContain("$\u00a05.000,00");
+    });
+
+    it("should render unit price in invoice currency for DOL", () => {
+      const data = makeInvoice({
+        moneda: "DOL",
+        cotizacion: 1200,
+        items: [
+          {
+            descripcion: "Servicio exportación local",
+            cantidad: 2,
+            unidadMedida: "unidades",
+            precioUnitario: 1500,
+            subtotal: 3000,
+            alicuotaIva: 21,
+          },
+        ],
+      });
+      const html = InvoiceDocument({ data, options: baseOptions });
+      expect(html).toContain("US$\u00a01.500,00");
+      expect(html).not.toContain("$ 1.500,00");
     });
 
     it("should render bonificacion percentage", () => {
@@ -862,6 +882,16 @@ describe("InvoiceDocument", () => {
       const html = InvoiceDocument({ data, options: baseOptions });
       expect(html).toContain("DÓLARES ESTADOUNIDENSES (USD)");
     });
+
+    it("should show conversion line with full cotizacion for non-E foreign currency", () => {
+      const data = makeInvoice({
+        moneda: "DOL",
+        cotizacion: 1180.552,
+        importeTotal: 100,
+      });
+      const html = InvoiceDocument({ data, options: baseOptions });
+      expect(html).toContain("tipo de cambio consignado de 1.180,552");
+    });
   });
 
   // ── Number to words ──
@@ -1014,12 +1044,62 @@ describe("InvoiceDocument", () => {
       expect(html).toContain("Total por ítem (USD)");
     });
 
-    it("should show Tipo de Cambio in footer", () => {
+    it("should render cantidad without currency and unit price in invoice currency", () => {
+      const data = makeExportInvoice({
+        items: [
+          {
+            codigo: "1",
+            descripcion: "Producto exportación",
+            cantidad: 1,
+            unidadMedida: "unidades",
+            precioUnitario: 1500,
+            subtotal: 1500,
+          },
+        ],
+        importeNetoGravado: 1500,
+        importeTotal: 1500,
+      });
+      const html = InvoiceDocument({ data, options: baseOptions });
+      expect(html).not.toContain("$ 1,00");
+      expect(html).not.toContain("$\u00a01,00");
+      expect(html).toMatch(/>1</);
+      expect(html).toContain("US$\u00a01.500,00");
+    });
+
+    it("should show Tipo de Cambio without currency symbol and with full decimals", () => {
       const html = InvoiceDocument({
-        data: makeExportInvoice(),
+        data: makeExportInvoice({ cotizacion: 1180.552 }),
         options: baseOptions,
       });
       expect(html).toContain("Tipo de Cambio:");
+      expect(html).toContain("1.180,552");
+      expect(html).not.toContain("Tipo de Cambio:</b> $");
+    });
+
+    it("should omit Tipo de Cambio when cotizacion is missing", () => {
+      const html = InvoiceDocument({
+        data: makeExportInvoice({ cotizacion: undefined }),
+        options: baseOptions,
+      });
+      expect(html).not.toContain("Tipo de Cambio:");
+    });
+
+    it("should render incoterms value", () => {
+      const html = InvoiceDocument({
+        data: makeExportInvoice({ incoterms: "FOB" }),
+        options: baseOptions,
+      });
+      expect(html).toContain("Incoterms:");
+      expect(html).toContain("FOB");
+    });
+
+    it("should omit payment table when formaPago is missing", () => {
+      const html = InvoiceDocument({
+        data: makeExportInvoice({ formaPago: undefined }),
+        options: baseOptions,
+      });
+      expect(html).not.toContain("Forma de Pago:");
+      expect(html).not.toContain("Fecha de Pago:");
     });
 
     it("should show condicionIvaExportacion in header", () => {
@@ -1046,12 +1126,14 @@ describe("InvoiceDocument", () => {
       expect(html).not.toContain("IVA 21%");
     });
 
-    it("should show Importe Total with currency shortname", () => {
+    it("should show Importe Total once with currency only in the value", () => {
       const html = InvoiceDocument({
-        data: makeExportInvoice(),
+        data: makeExportInvoice({ importeTotal: 700 }),
         options: baseOptions,
       });
-      expect(html).toContain("Importe Total: USD");
+      expect(html).toContain("Importe Total:");
+      expect(html).not.toContain("Importe Total: USD");
+      expect(html).toContain("US$\u00a0700,00");
     });
   });
 

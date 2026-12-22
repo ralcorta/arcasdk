@@ -69,9 +69,17 @@ function registerHelpers(hbs: typeof Handlebars): void {
 
   hbs.registerHelper("numberToWords", (n: number) => numberToWords(n));
 
-  hbs.registerHelper("formatCotizacion", (cotizacion?: number) =>
-    (cotizacion || 1).toFixed(3).replace(".", ","),
-  );
+  hbs.registerHelper("formatCotizacion", (cotizacion?: number) => {
+    const value = typeof cotizacion === "number" ? cotizacion : 1;
+    const raw = String(value);
+    const decimalDigits = raw.includes(".")
+      ? raw.split(".")[1].replace(/0+$/, "").length
+      : 0;
+    const decimals = Math.min(6, Math.max(2, decimalDigits));
+    const [intPart, decPart] = value.toFixed(decimals).split(".");
+    const withDots = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return `${withDots},${decPart}`;
+  });
 
   hbs.registerHelper("docNumber", (documentoNro: string) =>
     documentoNro.length === 11 ? formatCuit(documentoNro) : documentoNro,

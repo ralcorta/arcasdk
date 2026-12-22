@@ -15,6 +15,8 @@
 
 ### 🩹 Fixes
 
+- `@arcasdk/pdf`: Factura E quantity is no longer formatted as currency, and unit prices use the invoice currency (e.g. `US$` for `DOL`) instead of a hard-coded `$` ([#246](https://github.com/ralcorta/arcasdk/issues/246))
+- `@arcasdk/pdf`: Factura E exchange rate keeps full decimals without a `$` prefix, and the total label no longer duplicates the currency code next to `US$`/`$` ([#248](https://github.com/ralcorta/arcasdk/issues/248))
 - `@arcasdk/pdf`: show `fechaVtoPago` even when `condicionVenta` is omitted ([#241](https://github.com/ralcorta/arcasdk/issues/241))
 - expose `resultado`, `observaciones` and `errors` on `CreateVoucherResultDto` (additive) and document that `createVoucher` resolves with empty `cae` when ARCA rejects (`R`/`P`) instead of throwing ([#234](https://github.com/ralcorta/arcasdk/issues/234))
 - propagate `CbteFchHsGen` (`yyyymmddhhmiss`) on CAEA usage reports (`informCaeaUsage` / `FECAEARegInformativo`), required for contingency points of sale (ARCA 1440; mandatory for all CAEA PV from RG 5782) ([#228](https://github.com/ralcorta/arcasdk/issues/228))

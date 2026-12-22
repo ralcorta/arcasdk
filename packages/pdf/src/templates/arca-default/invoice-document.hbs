@@ -221,7 +221,7 @@
       {{#if (eq ../data.cbteLetra "A")}}
       <td style="width:10%;text-align:left">{{this.cantidad}} {{this.unidadMedida}}</td>
       <td style="width:25%;text-align:left">{{this.descripcion}}</td>
-      <td style="width:13%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:13%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:8%;text-align:right">{{default this.bonificacion 0}}%</td>
       <td style="width:10%;text-align:right">{{formatCurrency (bonAmount this.precioUnitario this.cantidad this.bonificacion this.importeBonificacion) ../data.moneda}}</td>
       <td style="width:8%;text-align:right">{{#if (isNull this.alicuotaIva)}}-{{else}}{{this.alicuotaIva}}%{{/if}}</td>
@@ -229,20 +229,20 @@
       {{else if (eq ../data.cbteLetra "E")}}
       <td style="width:7%;text-align:left">{{padStart (default this.codigo @index) 4}}</td>
       <td style="width:43%;text-align:left">{{this.descripcion}}{{#if this.unidadMedida}}<br><b>U. Medida:</b> {{this.unidadMedida}}{{/if}}</td>
-      <td style="width:15%;text-align:right">{{formatUnitPrice this.cantidad}}</td>
-      <td style="width:17%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:15%;text-align:right">{{this.cantidad}}</td>
+      <td style="width:17%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:18%;text-align:right">{{formatCurrency this.subtotal ../data.moneda}}</td>
       {{else if (eq ../data.cbteLetra "C")}}
       <td style="width:10%;text-align:left">{{this.cantidad}} {{this.unidadMedida}}</td>
       <td style="width:30%;text-align:left">{{this.descripcion}}</td>
-      <td style="width:13%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:13%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:8%;text-align:right">{{default this.bonificacion 0}}%</td>
       <td style="width:10%;text-align:right">{{formatCurrency (bonAmount this.precioUnitario this.cantidad this.bonificacion this.importeBonificacion) ../data.moneda}}</td>
       <td style="width:29%;text-align:right">{{formatCurrency this.subtotal ../data.moneda}}</td>
       {{else}}
       <td style="width:11%;text-align:left">{{this.cantidad}} {{this.unidadMedida}}</td>
       <td style="width:29%;text-align:left">{{this.descripcion}}</td>
-      <td style="width:15%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:15%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:9%;text-align:right">{{default this.bonificacion 0}}%</td>
       <td style="width:12%;text-align:right">{{formatCurrency (bonAmount this.precioUnitario this.cantidad this.bonificacion this.importeBonificacion) ../data.moneda}}</td>
       <td style="width:24%;text-align:right">{{formatCurrency this.subtotal ../data.moneda}}</td>
@@ -325,7 +325,7 @@
     {{else if (eq data.cbteLetra "E")}}
     {{#if data.cotizacion}}
     <div class="export-footer-row">
-      <span class="export-footer-left"><b>Tipo de Cambio:</b> {{formatUnitPrice data.cotizacion}}</span>
+      <span class="export-footer-left"><b>Tipo de Cambio:</b> {{formatCotizacion data.cotizacion}}</span>
       <span class="export-footer-right">{{#if data.divisa}}<b>Divisa:</b> {{data.divisa}}{{/if}}</span>
     </div>
     {{/if}}
@@ -335,7 +335,7 @@
       <div class="bottom-col-left">{{> leyendas}}</div>
       <div class="bottom-col-right">
         <div class="total-box">
-          <span class="total-box-label">Importe Total: {{currencyCode data.moneda}}</span>
+          <span class="total-box-label">Importe Total:</span>
           <span class="total-box-value">{{formatCurrency data.importeTotal data.moneda}}</span>
         </div>
       </div>
@@ -343,7 +343,7 @@
     {{else}}
     <div class="bottom-col-right">
       <div class="total-box">
-        <span class="total-box-label">Importe Total: {{currencyCode data.moneda}}</span>
+        <span class="total-box-label">Importe Total:</span>
         <span class="total-box-value">{{formatCurrency data.importeTotal data.moneda}}</span>
       </div>
     </div>

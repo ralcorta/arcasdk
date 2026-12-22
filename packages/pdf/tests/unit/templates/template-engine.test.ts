@@ -232,16 +232,23 @@ describe("template-engine", () => {
   });
 
   describe("formatCotizacion helper", () => {
-    it("should format cotizacion with comma", () => {
+    it("should format cotizacion with thousand separators and preserved decimals", () => {
+      const render = compileTemplate("{{formatCotizacion data.cotizacion}}");
+      const props = makeProps();
+      props.data.cotizacion = 1180.552;
+      expect(render(props)).toBe("1.180,552");
+    });
+
+    it("should keep at least 2 decimals", () => {
       const render = compileTemplate("{{formatCotizacion data.cotizacion}}");
       const props = makeProps();
       props.data.cotizacion = 1200.5;
-      expect(render(props)).toBe("1200,500");
+      expect(render(props)).toBe("1.200,50");
     });
 
-    it("should default to 1,000 when undefined", () => {
+    it("should default to 1,00 when undefined", () => {
       const render = compileTemplate("{{formatCotizacion data.cotizacion}}");
-      expect(render(makeProps())).toBe("1,000");
+      expect(render(makeProps())).toBe("1,00");
     });
   });
 
