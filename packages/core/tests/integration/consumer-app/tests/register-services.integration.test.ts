@@ -56,6 +56,17 @@ describeOrSkip("Register services integration (consumidor npm)", () => {
     expect(details !== null && typeof details === "object").toBe(true);
   });
 
+  it("scope five responde taxpayer details (singular)", async () => {
+    const status = await arca.registerScopeFiveService.getServerStatus();
+    expectServerStatus(status);
+
+    const details = await arca.registerScopeFiveService.getTaxpayerDetails(
+      getTestIdentifier(),
+    );
+
+    expect(details === null || typeof details === "object").toBe(true);
+  });
+
   it("scope ten responde server status y taxpayer details", async () => {
     const status = await arca.registerScopeTenService.getServerStatus();
     expectServerStatus(status);
@@ -83,6 +94,23 @@ describeOrSkip("Register services integration (consumidor npm)", () => {
     ).toBe(true);
   });
 
+  it("scope thirteen responde taxpayer details", async () => {
+    const status = await arca.registerScopeThirteenService.getServerStatus();
+    expectServerStatus(status);
+
+    try {
+      const details =
+        await arca.registerScopeThirteenService.getTaxpayerDetails(
+          getTestIdentifier(),
+        );
+      expect(details === null || typeof details === "object").toBe(true);
+    } catch (e) {
+      // Homologación: CUIT/CUIL inexistente llega como SOAP fault (no null).
+      const msg = e instanceof Error ? e.message : String(e);
+      expect(msg).toMatch(/inexistente|SRValidationException|soap:Server/i);
+    }
+  });
+
   it("scope hundred responde server status y colección de parámetros", async () => {
     const status = await arca.registerScopeHundredService.getServerStatus();
     expectServerStatus(status);
@@ -96,6 +124,17 @@ describeOrSkip("Register services integration (consumidor npm)", () => {
     expect(collection?.parameters.length).toBeGreaterThan(0);
     const caba = collection?.parameters.find((p) => p.id === "0");
     expect(caba?.attributes.COD_PROVINCIA).toBe("0");
+  });
+
+  it("scope hundred responde colección SUPA.TIPO_DOCUMENTO", async () => {
+    const collection =
+      await arca.registerScopeHundredService.getParameterCollection(
+        "SUPA.TIPO_DOCUMENTO",
+      );
+
+    expect(collection?.name).toBe("SUPA.TIPO_DOCUMENTO");
+    expect(collection?.parameters.length).toBeGreaterThan(0);
+    expect(collection?.parameters[0]?.id).toBeDefined();
   });
 
   it("scope hundred rechaza una colección inexistente", async () => {

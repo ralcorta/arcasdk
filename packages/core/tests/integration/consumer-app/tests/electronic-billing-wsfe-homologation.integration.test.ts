@@ -12,12 +12,14 @@ import {
   buildFacturaA,
   buildFacturaB,
   buildFacturaC,
+  buildFacturaTipo51,
   buildNextFacturaC,
   buildFacturaAProductos,
   buildFacturaAMultiIvaTributoOpcional,
   buildNotaCreditoAConAsociado,
   buildNotaCreditoAConPeriodoAsoc,
   buildNotaDebitoAConAsociado,
+  buildReciboAExento,
   createVoucherHomologacionWithRetry,
   createNextVoucherHomologacionWithRetry,
   expectFecaeHomologacionFlexible,
@@ -712,6 +714,66 @@ describeOrSkip(
         expectFecaeHomologacionFlexible(notaResult, {
           puntoVenta,
           cbteTipo: 2,
+        });
+      });
+    });
+
+    describe("FECAESolicitar — Recibo A exento y tipos 51–54", () => {
+      it("Recibo A (CbteTipo 4) exento: ImpOpEx = ImpTotal", async () => {
+        const { nro: puntoVenta } = await resolveHomologationPuntoVenta(arca);
+        const docNro = parseCuit11(
+          "TEST_FE_RECEIVER_CUIT",
+          process.env.TEST_FE_RECEIVER_CUIT,
+        );
+        const condIva = parseInt(
+          process.env.TEST_FE_COND_IVA_RECEPTOR_A ?? "1",
+          10,
+        );
+
+        const { resultado, fecha } = await createVoucherHomologacionWithRetry(
+          arca,
+          puntoVenta,
+          4,
+          (n, f) => buildReciboAExento(puntoVenta, docNro, condIva, n, f),
+        );
+
+        expectFecaeHomologacionFlexible(resultado, {
+          puntoVenta,
+          cbteTipo: 4,
+        });
+        if (resultado.resultado === "A") {
+          expectFecaeFacturaAprobada(resultado, {
+            puntoVenta,
+            cbteTipo: 4,
+            fecha,
+            concepto: 2,
+            docTipo: 80,
+            docNro,
+          });
+        }
+      });
+
+      it("Factura tipo 51 (RG 5762): aprobación o rechazo de negocio bien formado", async () => {
+        const { nro: puntoVenta } = await resolveHomologationPuntoVenta(arca);
+        const docNro = parseCuit11(
+          "TEST_FE_RECEIVER_CUIT",
+          process.env.TEST_FE_RECEIVER_CUIT,
+        );
+        const condIva = parseInt(
+          process.env.TEST_FE_COND_IVA_RECEPTOR_A ?? "1",
+          10,
+        );
+
+        const { resultado } = await createVoucherHomologacionWithRetry(
+          arca,
+          puntoVenta,
+          51,
+          (n, f) => buildFacturaTipo51(puntoVenta, docNro, condIva, n, f),
+        );
+
+        expectFecaeHomologacionFlexible(resultado, {
+          puntoVenta,
+          cbteTipo: 51,
         });
       });
     });

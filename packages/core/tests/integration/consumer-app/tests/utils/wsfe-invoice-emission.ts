@@ -10,6 +10,15 @@ export function homologacionCbteFch(): string {
     .replace(/-/g, "");
 }
 
+/**
+ * Fecha-hora de generación para CAEA contingencia (`yyyymmddhhmiss`, 14 dígitos).
+ * Usado en `informCaeaUsage` / `CbteFchHsGen` (RG 5782 / error 1440).
+ */
+export function homologacionCbteFchHsGen(): string {
+  const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+  return local.toISOString().replace(/\D/g, "").slice(0, 14);
+}
+
 export function parseCuit11(label: string, raw: string | undefined): number {
   const digits = String(raw ?? "").replace(/\D/g, "");
   if (!/^\d{11}$/.test(digits)) {
@@ -235,12 +244,30 @@ export function expectFecaeHomologacionFlexible(
   if (cab.Resultado === "A" && det.Resultado === "A") {
     expect(det.CAE).toMatch(/^\d{14}$/);
     expect(det.CAEFchVto).toMatch(/^\d{8}$/);
+    expect(resultado.resultado).toBe("A");
+    expect(resultado.cae).toBe(det.CAE);
+    expect(resultado.caeFchVto).toBe(det.CAEFchVto);
     if (opts?.expectBatch) {
       expect(det.CbteHasta! - det.CbteDesde! + 1).toBe(
         opts.expectBatch.cantReg,
       );
     }
     return;
+  }
+
+  // Rechazo de negocio: DTO #234 expone resultado R y observaciones mapeadas.
+  if (resultado.resultado === "R" || det.Resultado === "R") {
+    expect(resultado.resultado).toBe("R");
+    expect(resultado.cae).toBe("");
+    const obs = resultado.observaciones ?? [];
+    const soapObs = det.Observaciones?.Obs ?? [];
+    if (soapObs.length > 0) {
+      expect(obs.length).toBe(soapObs.length);
+      for (const o of obs) {
+        expect(typeof o.code).toBe("number");
+        expect(String(o.msg ?? "").trim().length).toBeGreaterThan(0);
+      }
+    }
   }
 
   const hint = fecaeRejectionHint(response);
@@ -299,6 +326,89 @@ export function expectFecaeFacturaAprobada(
   expect(resultado.caeFchVto).toBe(det.CAEFchVto);
   expectNonEmptyString("resultado.cae", resultado.cae);
   expect(resultado.caeFchVto).toMatch(/^\d{8}$/);
+  expect(resultado.resultado).toBe("A");
+  // Homologación puede aprobar con observaciones de aviso (p. ej. 10238 CUIT receptora).
+  for (const o of resultado.observaciones ?? []) {
+    expect(typeof o.code).toBe("number");
+    expect(String(o.msg ?? "").trim().length).toBeGreaterThan(0);
+  }
+}
+
+/**
+ * Recibo A (4) exento: `ImpOpEx = ImpTotal` (válido ante error 10048 / docs FAQ).
+ */
+export function buildReciboAExento(
+  puntoVenta: number,
+  docNroReceptor: number,
+  condicionIvaReceptorId: number,
+  siguienteNumero: number,
+  fecha: string,
+): FacturaPayload {
+  const impTotal = 100;
+  return {
+    CantReg: 1,
+    PtoVta: puntoVenta,
+    CbteTipo: 4,
+    Concepto: 2,
+    DocTipo: 80,
+    DocNro: docNroReceptor,
+    CbteDesde: siguienteNumero,
+    CbteHasta: siguienteNumero,
+    CbteFch: fecha,
+    ImpTotal: impTotal,
+    ImpTotConc: 0,
+    ImpNeto: 0,
+    ImpOpEx: impTotal,
+    ImpIVA: 0,
+    ImpTrib: 0,
+    MonId: "PES",
+    MonCotiz: 1,
+    CondicionIVAReceptorId: condicionIvaReceptorId,
+    FchServDesde: fecha,
+    FchServHasta: fecha,
+    FchVtoPago: fecha,
+  };
+}
+
+/**
+ * Factura tipo 51 (ex M / clase A con leyenda RG 5762). Misma estructura gravada que Factura A.
+ * En homologación el PV puede no estar habilitado → usar `expectFecaeHomologacionFlexible`.
+ */
+export function buildFacturaTipo51(
+  puntoVenta: number,
+  docNroReceptor: number,
+  condicionIvaReceptorId: number,
+  siguienteNumero: number,
+  fecha: string,
+): FacturaPayload {
+  const impNeto = 100;
+  const impIVA = 21;
+  const impTrib = 0;
+  const impTotal = impNeto + impIVA + impTrib;
+  return {
+    CantReg: 1,
+    PtoVta: puntoVenta,
+    CbteTipo: 51,
+    Concepto: 2,
+    DocTipo: 80,
+    DocNro: docNroReceptor,
+    CbteDesde: siguienteNumero,
+    CbteHasta: siguienteNumero,
+    CbteFch: fecha,
+    ImpTotal: impTotal,
+    ImpTotConc: 0,
+    ImpNeto: impNeto,
+    ImpOpEx: 0,
+    ImpIVA: impIVA,
+    ImpTrib: impTrib,
+    MonId: "PES",
+    MonCotiz: 1,
+    CondicionIVAReceptorId: condicionIvaReceptorId,
+    FchServDesde: fecha,
+    FchServHasta: fecha,
+    FchVtoPago: fecha,
+    Iva: [{ Id: 5, BaseImp: impNeto, Importe: impIVA }],
+  };
 }
 
 /** Factura A (1): receptor RI, IVA 21 %, alícuota Id 5. */
