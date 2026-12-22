@@ -15,6 +15,7 @@
 
 ### 🩹 Fixes
 
+- `@arcasdk/pdf`: show `fechaVtoPago` even when `condicionVenta` is omitted ([#241](https://github.com/ralcorta/arcasdk/issues/241))
 - expose `resultado`, `observaciones` and `errors` on `CreateVoucherResultDto` (additive) and document that `createVoucher` resolves with empty `cae` when ARCA rejects (`R`/`P`) instead of throwing ([#234](https://github.com/ralcorta/arcasdk/issues/234))
 - propagate `CbteFchHsGen` (`yyyymmddhhmiss`) on CAEA usage reports (`informCaeaUsage` / `FECAEARegInformativo`), required for contingency points of sale (ARCA 1440; mandatory for all CAEA PV from RG 5782) ([#228](https://github.com/ralcorta/arcasdk/issues/228))
 - share a single WSAA login between concurrent calls for the same service, and recover from `coe.alreadyAuthenticated` by re-reading the ticket storage, where another instance may have saved the ticket

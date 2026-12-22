@@ -311,7 +311,21 @@ describe("InvoiceDocument", () => {
         fechaVtoPago: "20260610",
       });
       const html = InvoiceDocument({ data, options: baseOptions });
-      expect(html).toContain("Vencimiento: 10/06/2026");
+      expect(html).toContain("Cond. Venta:");
+      expect(html).toContain("Cuenta Corriente");
+      expect(html).toContain("Vencimiento de pago:");
+      expect(html).toContain("10/06/2026");
+    });
+
+    it("should render fechaVtoPago without condicionVenta", () => {
+      const data = makeInvoice({
+        condicionVenta: undefined,
+        fechaVtoPago: "20260610",
+      });
+      const html = InvoiceDocument({ data, options: baseOptions });
+      expect(html).not.toContain("Cond. Venta:");
+      expect(html).toContain("Vencimiento de pago:");
+      expect(html).toContain("10/06/2026");
     });
   });
 
