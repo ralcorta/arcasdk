@@ -83,6 +83,62 @@ describeOrSkip(
       expectNonEmptyString("authserver", result.return!.authserver ?? "");
     });
 
+    it("ws_sr_padron_a10 dummy resuelve WSDL embebido y responde estado de servidores", async () => {
+      const result = (await arca.genericService.call(
+        ArcaServiceNames.WSSR_PADRON_TEN,
+        "dummy",
+        {},
+      )) as PadronDummyResponse;
+
+      expect(result).toBeDefined();
+      expect(result.return).toBeDefined();
+      expectNonEmptyString("appserver", result.return!.appserver ?? "");
+      expectNonEmptyString("dbserver", result.return!.dbserver ?? "");
+      expectNonEmptyString("authserver", result.return!.authserver ?? "");
+    });
+
+    it("ws_sr_padron_a13 dummy resuelve WSDL embebido y responde estado de servidores", async () => {
+      const result = (await arca.genericService.call(
+        ArcaServiceNames.WSSR_PADRON_THIRTEEN,
+        "dummy",
+        {},
+      )) as PadronDummyResponse;
+
+      expect(result).toBeDefined();
+      expect(result.return).toBeDefined();
+      expectNonEmptyString("appserver", result.return!.appserver ?? "");
+      expectNonEmptyString("dbserver", result.return!.dbserver ?? "");
+      expectNonEmptyString("authserver", result.return!.authserver ?? "");
+    });
+
+    it("ws_sr_padron_a100 dummy resuelve WSDL embebido y responde estado de servidores", async () => {
+      const result = (await arca.genericService.call(
+        ArcaServiceNames.WSSR_PADRON_HUNDRED,
+        "dummy",
+        {},
+      )) as PadronDummyResponse;
+
+      expect(result).toBeDefined();
+      expect(result.return).toBeDefined();
+      expectNonEmptyString("appserver", result.return!.appserver ?? "");
+      expectNonEmptyString("dbserver", result.return!.dbserver ?? "");
+      expectNonEmptyString("authserver", result.return!.authserver ?? "");
+    });
+
+    it("ws_sr_inscription_proof dummy resuelve WSDL embebido y responde estado de servidores", async () => {
+      const result = (await arca.genericService.call(
+        ArcaServiceNames.WSSR_INSCRIPTION_PROOF,
+        "dummy",
+        {},
+      )) as PadronDummyResponse;
+
+      expect(result).toBeDefined();
+      expect(result.return).toBeDefined();
+      expectNonEmptyString("appserver", result.return!.appserver ?? "");
+      expectNonEmptyString("dbserver", result.return!.dbserver ?? "");
+      expectNonEmptyString("authserver", result.return!.authserver ?? "");
+    });
+
     it("wsfe FEDummy resuelve WSDL embebido y responde estado de servidores", async () => {
       const result = (await arca.genericService.call(
         ArcaServiceNames.WSFE,

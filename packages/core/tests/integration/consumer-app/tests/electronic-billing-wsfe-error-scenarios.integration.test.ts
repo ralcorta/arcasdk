@@ -299,12 +299,26 @@ describeOrSkip(
 
         const response = resultado.response;
         const detList = response.FeDetResp?.FECAEDetResponse ?? [];
+        const det = detList[0];
 
         // En homologación, puede ser aprobado o rechazado (flexible)
-        // Pero si hay observaciones, debemos validarlas
-        if (detList.length > 0 && detList[0]!.Observaciones) {
-          const obs = detList[0]!.Observaciones;
-          expectNonEmptyString("observaciones presentes", JSON.stringify(obs));
+        // Pero si hay observaciones SOAP, el DTO debe mapearlas (#234).
+        if (det?.Observaciones?.Obs?.length) {
+          expectNonEmptyString(
+            "observaciones presentes",
+            JSON.stringify(det.Observaciones),
+          );
+          expect(resultado.observaciones?.length).toBe(
+            det.Observaciones.Obs.length,
+          );
+          for (const o of resultado.observaciones ?? []) {
+            expect(typeof o.code).toBe("number");
+            expect(String(o.msg ?? "").trim().length).toBeGreaterThan(0);
+          }
+        }
+        if (det?.Resultado === "R") {
+          expect(resultado.resultado).toBe("R");
+          expect(resultado.cae).toBe("");
         }
       });
     });

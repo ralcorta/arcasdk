@@ -566,10 +566,13 @@ describe("ElectronicBillingRepository", () => {
                 CAE: "",
                 CAEFchVto: "",
                 Observaciones: {
-                  Obs: [{ Code: 1, Msg: "Error message" }],
+                  Obs: [{ Code: 10048, Msg: "Error message" }],
                 },
               },
             ],
+          },
+          Errors: {
+            Err: [{ Code: 600, Msg: "Token error" }],
           },
         },
       };
@@ -591,6 +594,13 @@ describe("ElectronicBillingRepository", () => {
 
       expect(result.cae).toBe("");
       expect(result.caeFchVto).toBe("");
+      expect(result.resultado).toBe("R");
+      expect(result.observaciones).toEqual([
+        { code: 10048, msg: "Error message" },
+      ]);
+      expect(result.errors).toEqual({
+        err: [{ code: 600, msg: "Token error" }],
+      });
       expect(result.response.FeDetResp?.FECAEDetResponse?.[0].Resultado).toBe(
         "R",
       );
@@ -760,6 +770,9 @@ describe("ElectronicBillingRepository", () => {
 
       expect(result.cae).toBe("12345678901234");
       expect(result.caeFchVto).toBe("20241231");
+      expect(result.resultado).toBe("A");
+      expect(result.observaciones).toBeUndefined();
+      expect(result.errors).toBeUndefined();
     });
   });
 

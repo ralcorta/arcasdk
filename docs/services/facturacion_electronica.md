@@ -105,19 +105,24 @@ El método principal para generar una factura y obtener el CAE.
 
 ### Respuesta (`CreateVoucherResultDto`)
 
-`createVoucher` y `createNextVoucher` devuelven un `CreateVoucherResultDto` con los campos principales del CAE y, si AFIP los informa, errores u observaciones estructurados.
+`createVoucher` y `createNextVoucher` **no lanzan** si ARCA rechaza el comprobante (`Resultado = "R"` o `"P"`): la promesa resuelve igual. Hay que chequear el resultado antes de tratar el comprobante como autorizado.
 
 ```ts
 interface CreateVoucherResultDto {
-  CAE?: string;
-  CAEFchVto?: string;
-  Resultado?: "A" | "R" | "P";
-  Reproceso?: "S" | "N";
-  PtoVta?: number;
-  CbteTipo?: number;
-  // ... FECAEDetResponse, errors, etc.
+  response: CreateVoucherResponseDto; // SOAP crudo de FECAESolicitar
+  cae: string; // "" si no fue aprobado
+  caeFchVto: string; // "" si no fue aprobado
+  resultado?: "A" | "R" | "P";
+  observaciones?: Array<{ code: number; msg: string }>;
+  errors?: { err?: Array<{ code: number; msg: string }> };
 }
 ```
+
+| Campo | Uso |
+| --- | --- |
+| `resultado === "A"` / `cae` no vacío | Comprobante autorizado |
+| `resultado === "R"` \| `"P"` | Rechazo o parcial: mirá `observaciones` y `errors` |
+| `response` | Payload SOAP completo si necesitás más detalle |
 
 Los mismos métodos existen como `createInvoice` y `createNextInvoice` (equivalentes a `createVoucher` y `createNextVoucher`).
 
@@ -150,18 +155,25 @@ const invoice = await arca.electronicBillingService.createVoucher({
     },
   ],
 });
+
+if (invoice.resultado !== "A" || !invoice.cae) {
+  throw new Error(
+    `Comprobante no autorizado: ${JSON.stringify(invoice.observaciones ?? invoice.errors)}`,
+  );
+}
+
+console.log("CAE:", invoice.cae);
+console.log("Vencimiento:", invoice.caeFchVto);
 ```
 
-::: details Ver respuesta completa
+::: details Ver respuesta completa (aprobada)
 
 ```json
 {
-  "CAE": "74154876254185",
-  "CAEFchVto": "20240111",
-  "Resultado": "A",
-  "Reproceso": "N",
-  "PtoVta": 1,
-  "CbteTipo": 6
+  "cae": "74154876254185",
+  "caeFchVto": "20240111",
+  "resultado": "A",
+  "response": { "...": "FECAESolicitarResult" }
 }
 ```
 

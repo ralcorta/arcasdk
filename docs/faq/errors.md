@@ -15,6 +15,10 @@ La SDK lo evita en dos casos:
 
 Si el TA no está en el storage (por ejemplo, instancias con storages distintos o un `MemoryTicketStorage` que se perdió al reiniciar), el error se propaga: compartí el storage entre instancias (ver [Almacenamiento personalizado](/credential_management#opcion-3-almacenamiento-personalizado-ticketstorage)) o esperá a que venza el TA.
 
+## `createVoucher` resolvió pero `cae` está vacío
+
+No es un fallo de red: ARCA rechazó o devolvió parcial el comprobante (`resultado` `"R"` o `"P"`). El SDK **no lanza** en ese caso; devolvé `cae: ""` y el motivo en `observaciones` / `errors`. Antes de marcar la factura como emitida, chequéá `resultado === "A"` o que `cae` no esté vacío. Ver [Facturación electrónica — Respuesta](/services/facturacion_electronica#respuesta-createvoucherresultdto).
+
 ## (10048) El campo ImpTotal no coincide con la suma de los importes
 
 ARCA exige `ImpTotal = ImpTotConc + ImpNeto + ImpOpEx + ImpTrib + ImpIVA`. Un Recibo A 100% exento es válido con `ImpOpEx = ImpTotal` e `ImpNeto`/`ImpIVA` en 0. El SDK no pre-valida esa suma: si no cierra, el error lo devuelve ARCA.

@@ -5,8 +5,10 @@ import { resolveHomologationPuntoVenta } from "./utils/wsfe-homologation-helpers
 import {
   buildFacturaA,
   homologacionCbteFch,
+  homologacionCbteFchHsGen,
   parseCuit11,
 } from "./utils/wsfe-invoice-emission";
+import { expectCaeaUsageHomologation } from "./utils/wsfe-expect";
 
 const enableIntegration = process.env.ENABLE_INTEGRATION_TESTS === "true";
 const describeOrSkip = enableIntegration ? describe : describe.skip;
@@ -76,7 +78,7 @@ describeOrSkip("WSFE CAEA workflow (consumidor npm)", () => {
     expect(consultedHasResult || consultedHasErrors).toBe(true);
   });
 
-  it("informCaeaUsage devuelve payload estructurado", async () => {
+  it("informCaeaUsage con CbteFchHsGen devuelve payload estructurado", async () => {
     const { period, order } = currentPeriodAndOrder();
     const { nro: puntoVenta } = await resolveHomologationPuntoVenta(arca);
 
@@ -106,17 +108,18 @@ describeOrSkip("WSFE CAEA workflow (consumidor npm)", () => {
     );
     const next = (lastVoucher.cbteNro || 0) + 1;
     const fecha = homologacionCbteFch();
+    const cbteFchHsGen = homologacionCbteFchHsGen();
 
-    const voucher = buildFacturaA(puntoVenta, docNro, condIva, next, fecha);
+    const voucher = {
+      ...buildFacturaA(puntoVenta, docNro, condIva, next, fecha),
+      CbteFchHsGen: cbteFchHsGen,
+    };
     const result = await arca.electronicBillingService.informCaeaUsage(
       voucher,
       caea,
     );
 
-    const hasResult = result.resultGet !== undefined;
-    const hasErrors = (result.errors?.err?.length ?? 0) > 0;
-
-    expect(hasResult || hasErrors).toBe(true);
+    expectCaeaUsageHomologation("informCaeaUsage+CbteFchHsGen", result);
   });
 });
 
