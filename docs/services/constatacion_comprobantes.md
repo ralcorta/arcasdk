@@ -3,7 +3,7 @@
 El servicio `wscdcService` verifica contra las bases de ARCA que un comprobante emitido por un tercero exista y coincida con los datos informados (CAE, CAEA o CAI), a través del Web Service de Constatación de Comprobantes (WSCDC). Sirve, por ejemplo, para validar las facturas de proveedores antes de registrarlas.
 
 ::: info Documentación Oficial
-[Manual del Desarrollador WSCDC v3 - ARCA (PDF)](https://www.arca.gob.ar/ws/WSCDCV1/WSCDC_manual_desarrollador_v.3.pdf)
+[Manual del Desarrollador WSCDC v0.4 - ARCA (PDF)](https://www.arca.gob.ar/ws/WSCDCV1/WSCDC-manual-desarrollador-v4.pdf)
 :::
 
 ::: tip Detalles técnicos
@@ -18,7 +18,7 @@ El servicio `wscdcService` verifica contra las bases de ARCA que un comprobante 
 
 ## Constatar un comprobante
 
-`constatarComprobante` envía los datos del comprobante y devuelve `Resultado`: `"A"` si coincide con lo registrado en ARCA y `"R"` si no. En el rechazo, `Observaciones` explica el motivo.
+`constatarComprobante` envía los datos del comprobante y devuelve el resultado en `ComprobanteConstatarResult`. Si `Resultado` es `"A"`, el comprobante es válido y puede tener observaciones. Si es `"R"`, el motivo del rechazo se informa en `Observaciones` o, si hay errores de formato, en `Errors`.
 
 ```ts
 const result = await arca.wscdcService.constatarComprobante({
@@ -37,10 +37,19 @@ const result = await arca.wscdcService.constatarComprobante({
 });
 
 const constatacion = result.ComprobanteConstatarResult;
+
 if (constatacion.Resultado === "A") {
   console.log("Comprobante válido");
-} else {
-  console.log("Comprobante rechazado:", constatacion.Observaciones?.Obs);
+
+  if (constatacion.Observaciones?.Obs?.length) {
+    console.log("Observaciones:", constatacion.Observaciones.Obs);
+  }
+} else if (constatacion.Resultado === "R") {
+  const motivos = constatacion.Observaciones?.Obs?.length
+    ? constatacion.Observaciones.Obs
+    : constatacion.Errors?.Err;
+
+  console.log("Comprobante rechazado:", motivos);
 }
 ```
 
