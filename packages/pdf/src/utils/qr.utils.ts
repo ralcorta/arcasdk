@@ -1,12 +1,12 @@
 import { InvoiceData } from "@src/types/invoice-data.types";
 
-const ARCA_QR_BASE_URL = "https://www.afip.gob.ar/fe/qr/";
+const ARCA_QR_BASE_URL = "https://www.arca.gob.ar/fe/qr/";
 
 /**
  * Genera la URL del QR de ARCA para un comprobante electrónico.
  * El QR codifica los datos del comprobante en base64 como parámetro de la URL.
  *
- * @see https://www.afip.gob.ar/fe/qr/especificaciones.asp
+ * @see https://www.arca.gob.ar/fe/qr/documentos/QRespecificaciones.pdf
  */
 export function buildArcaQrUrl(data: InvoiceData): string {
   const cuitEmisor = data.emisor.cuit.replace(/-/g, "");
