@@ -23,6 +23,10 @@ No es un fallo de red: ARCA rechazó o devolvió parcial el comprobante (`result
 
 ARCA exige `ImpTotal = ImpTotConc + ImpNeto + ImpOpEx + ImpTrib + ImpIVA`. Un Recibo A 100% exento es válido con `ImpOpEx = ImpTotal` e `ImpNeto`/`ImpIVA` en 0. El SDK no pre-valida esa suma: si no cierra, el error lo devuelve ARCA.
 
+## (10023) La suma de los importes de `Iva` no coincide con `ImpIVA`
+
+ARCA acepta una diferencia de hasta 0,01 por cada alícuota informada, o de hasta el 0,01 % del importe. Alcanza para el redondeo: si redondeás cada alícuota y el total por separado, pueden diferir en algún centavo. El SDK valida con el mismo margen antes de llamar a ARCA y, si la diferencia es mayor, lanza `El campo ImpIVA (…) debe ser igual a la suma de los importes del array Iva (…)`.
+
 ## (10016) El número o la fecha del comprobante no se corresponden con el próximo a autorizar
 
 Asegúrate de que en los campos CbteDesde y CbteHasta estés ingresando el número del siguiente comprobante a autorizar. La documentación de la librería te muestra cómo obtener el número del último comprobante. Este error también puede ocurrir si intentas enviar un comprobante con una fecha anterior a la del último comprobante enviado. Para solucionarlo, debes enviarlo con una fecha igual o posterior.

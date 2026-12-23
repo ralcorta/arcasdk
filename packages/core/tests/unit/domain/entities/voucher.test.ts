@@ -132,6 +132,47 @@ describe("Voucher Entity", () => {
       );
     });
 
+    describe("ImpIVA margin (ARCA error 10023)", () => {
+      const withIva = (ImpIVA: number, ...importes: number[]): IVoucher => ({
+        ...data,
+        CbteTipo: VoucherTypes.FACTURA_A,
+        ImpIVA,
+        Iva: importes.map((Importe, i) => ({
+          Id: [5, 4, 6][i],
+          BaseImp: 100,
+          Importe,
+        })),
+      });
+
+      it.each([
+        ["exact sum", 26.25, [21, 5.25]],
+        ["exact sum with floating point error", 0.3, [0.1, 0.2]],
+        ["0.01 with one entry", 21.01, [21]],
+        ["-0.01 with one entry", 20.99, [21]],
+        ["0.02 with two entries", 26.27, [21, 5.25]],
+        ["-0.02 with two entries", 26.23, [21, 5.25]],
+        ["0.03 with three entries", 53.28, [21, 5.25, 27]],
+        ["less than 0.01% of a large amount", 200010, [150000, 50000]],
+      ])("should accept %s", (_case, impIva, importes) => {
+        expect(Voucher.create(withIva(impIva, ...importes))).toBeInstanceOf(
+          Voucher,
+        );
+      });
+
+      it.each([
+        ["0.02 with one entry", 21.02, [21], "21"],
+        ["0.03 with two entries", 26.28, [21, 5.25], "26.25"],
+        ["-0.03 with two entries", 26.22, [21, 5.25], "26.25"],
+        ["0.04 with three entries", 53.29, [21, 5.25, 27], "53.25"],
+        ["more than 0.01% of a large amount", 200030, [150000, 50000], "200000"],
+        ["ImpIVA in zero", 0, [0.1, 0.2], "0.3"],
+      ])("should reject %s", (_case, impIva, importes, total) => {
+        expect(() => Voucher.create(withIva(impIva, ...importes))).toThrow(
+          `El campo ImpIVA (${impIva}) debe ser igual a la suma de los importes del array Iva (${total}).`,
+        );
+      });
+    });
+
     it("should accept Recibo A with ImpTotal equal to ImpOpEx (exempt operations)", () => {
       const reciboA: IVoucher = {
         ...data,
