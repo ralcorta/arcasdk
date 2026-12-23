@@ -428,14 +428,14 @@ stream.pipe(res);
 ### Factura A
 
 - 7 columnas: Cantidad, Producto/Servicio, Precio unit, %Bonif., $ Bonif., %IVA, Subtotal s/IVA
-- Tabla de Otros Tributos con 5 filas fijas
+- Tabla de Otros Tributos: filas de `tributos` cuando hay datos; si no, 5 placeholders en $0
 - Desglose de IVA por alícuota (27%, 21%, 10.5%, 5%, 2.5%, 0%)
 - Leyenda "Son PESOS ARGENTINOS..."
 
 ### Factura B
 
 - 6 columnas (sin %IVA)
-- Tabla de Otros Tributos con 5 filas fijas
+- Tabla de Otros Tributos (igual que A)
 - Subtotal + Importe Otros Tributos + Importe Total
 - Leyenda "Son PESOS ARGENTINOS..."
 
@@ -443,7 +443,7 @@ stream.pipe(res);
 
 - 6 columnas (sin %IVA)
 - Sin tabla de tributos
-- Importe Neto Gravado + Importe Total
+- Subtotal + Importe Otros Tributos + Importe Total
 - Leyenda "Son PESOS ARGENTINOS..."
 
 ### Factura E (Exportación)

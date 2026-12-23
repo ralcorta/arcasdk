@@ -50,6 +50,14 @@
         "passWithNoTests": false
       }
     },
+    "test:visual": {
+      "executor": "@nx/jest:jest",
+      "dependsOn": ["build"],
+      "options": {
+        "jestConfig": "packages/pdf/jest.config.visual.js",
+        "passWithNoTests": false
+      }
+    },
     "lint": {
       "executor": "@nx/eslint:lint",
       "outputs": [

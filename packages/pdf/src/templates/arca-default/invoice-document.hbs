@@ -158,9 +158,9 @@
   {{#if (and data.formaPago true)}}
   <table class="export-payment-table">
     <tr>
-      <td><b>Forma de Pago:</b> {{default data.formaPago ""}}</td>
-      <td><b>Fecha de Pago:</b>{{#if data.fechaPago}}{{formatDate data.fechaPago}}{{/if}}</td>
-      <td><b>Incoterms:</b> {{default data.incoterms ""}}</td>
+      <td><b>Forma de Pago:</b> {{data.formaPago}}</td>
+      <td>{{#if data.fechaPago}}<b>Fecha de Pago:</b> {{formatDate data.fechaPago}}{{/if}}</td>
+      <td>{{#if data.incoterms}}<b>Incoterms:</b> {{data.incoterms}}{{/if}}</td>
     </tr>
   </table>
   {{/if}}
@@ -221,7 +221,7 @@
       {{#if (eq ../data.cbteLetra "A")}}
       <td style="width:10%;text-align:left">{{this.cantidad}} {{this.unidadMedida}}</td>
       <td style="width:25%;text-align:left">{{this.descripcion}}</td>
-      <td style="width:13%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:13%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:8%;text-align:right">{{default this.bonificacion 0}}%</td>
       <td style="width:10%;text-align:right">{{formatCurrency (bonAmount this.precioUnitario this.cantidad this.bonificacion this.importeBonificacion) ../data.moneda}}</td>
       <td style="width:8%;text-align:right">{{#if (isNull this.alicuotaIva)}}-{{else}}{{this.alicuotaIva}}%{{/if}}</td>
@@ -229,20 +229,20 @@
       {{else if (eq ../data.cbteLetra "E")}}
       <td style="width:7%;text-align:left">{{padStart (default this.codigo @index) 4}}</td>
       <td style="width:43%;text-align:left">{{this.descripcion}}{{#if this.unidadMedida}}<br><b>U. Medida:</b> {{this.unidadMedida}}{{/if}}</td>
-      <td style="width:15%;text-align:right">{{formatUnitPrice this.cantidad}}</td>
-      <td style="width:17%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:15%;text-align:right">{{this.cantidad}}</td>
+      <td style="width:17%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:18%;text-align:right">{{formatCurrency this.subtotal ../data.moneda}}</td>
       {{else if (eq ../data.cbteLetra "C")}}
       <td style="width:10%;text-align:left">{{this.cantidad}} {{this.unidadMedida}}</td>
       <td style="width:30%;text-align:left">{{this.descripcion}}</td>
-      <td style="width:13%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:13%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:8%;text-align:right">{{default this.bonificacion 0}}%</td>
       <td style="width:10%;text-align:right">{{formatCurrency (bonAmount this.precioUnitario this.cantidad this.bonificacion this.importeBonificacion) ../data.moneda}}</td>
       <td style="width:29%;text-align:right">{{formatCurrency this.subtotal ../data.moneda}}</td>
       {{else}}
       <td style="width:11%;text-align:left">{{this.cantidad}} {{this.unidadMedida}}</td>
       <td style="width:29%;text-align:left">{{this.descripcion}}</td>
-      <td style="width:15%;text-align:right">{{formatUnitPrice this.precioUnitario}}</td>
+      <td style="width:15%;text-align:right">{{formatCurrency this.precioUnitario ../data.moneda}}</td>
       <td style="width:9%;text-align:right">{{default this.bonificacion 0}}%</td>
       <td style="width:12%;text-align:right">{{formatCurrency (bonAmount this.precioUnitario this.cantidad this.bonificacion this.importeBonificacion) ../data.moneda}}</td>
       <td style="width:24%;text-align:right">{{formatCurrency this.subtotal ../data.moneda}}</td>
@@ -265,11 +265,17 @@
           </colgroup>
           <tr class="tributos-header"><td colspan="4">Otros Tributos</td></tr>
           <tr class="tributos-subheader"><td>Descripción</td><td>Detalle</td><td class="col-alic">Alic.&nbsp;%</td><td class="col-importe">Importe</td></tr>
-          <tr class="tributos-row"><td>Per./Ret. de Impuesto a las Ganancias</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Per./Ret. de Impuesto a las Ganancias") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Per./Ret. de IVA</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Per./Ret. de IVA") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Per./Ret. Ingresos Brutos</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Per./Ret. Ingresos Brutos") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Impuestos Internos</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Impuestos Internos") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Impuestos Municipales</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Impuestos Municipales") data.moneda}}</td></tr>
+          {{#if (len data.tributos)}}
+          {{#each data.tributos}}
+          <tr class="tributos-row"><td>{{this.descripcion}}</td><td></td><td class="col-alic">{{#if this.alicuota}}{{this.alicuota}}{{/if}}</td><td class="col-importe">{{formatCurrency this.importe ../data.moneda}}</td></tr>
+          {{/each}}
+          {{else}}
+          <tr class="tributos-row"><td>Per./Ret. de Impuesto a las Ganancias</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Per./Ret. de IVA</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Per./Ret. Ingresos Brutos</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Impuestos Internos</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Impuestos Municipales</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          {{/if}}
           <tr class="tributos-total"><td colspan="3" class="tributos-total-label">Importe Otros Tributos:{{#if (neq data.moneda "PES")}} {{currencyShortName data.moneda}}{{/if}}</td><td class="col-importe">{{formatCurrency (default data.importeTributos 0) data.moneda}}</td></tr>
         </table>{{> leyendas}}
       </div>
@@ -304,11 +310,17 @@
           </colgroup>
           <tr class="tributos-header"><td colspan="4">Otros Tributos</td></tr>
           <tr class="tributos-subheader"><td>Descripción</td><td>Detalle</td><td class="col-alic">Alic.&nbsp;%</td><td class="col-importe">Importe</td></tr>
-          <tr class="tributos-row"><td>Per./Ret. de Impuesto a las Ganancias</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Per./Ret. de Impuesto a las Ganancias") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Per./Ret. de IVA</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Per./Ret. de IVA") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Per./Ret. Ingresos Brutos</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Per./Ret. Ingresos Brutos") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Impuestos Internos</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Impuestos Internos") data.moneda}}</td></tr>
-          <tr class="tributos-row"><td>Impuestos Municipales</td><td></td><td></td><td class="col-importe">{{formatCurrency (tributoImporte data.tributos "Impuestos Municipales") data.moneda}}</td></tr>
+          {{#if (len data.tributos)}}
+          {{#each data.tributos}}
+          <tr class="tributos-row"><td>{{this.descripcion}}</td><td></td><td class="col-alic">{{#if this.alicuota}}{{this.alicuota}}{{/if}}</td><td class="col-importe">{{formatCurrency this.importe ../data.moneda}}</td></tr>
+          {{/each}}
+          {{else}}
+          <tr class="tributos-row"><td>Per./Ret. de Impuesto a las Ganancias</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Per./Ret. de IVA</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Per./Ret. Ingresos Brutos</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Impuestos Internos</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          <tr class="tributos-row"><td>Impuestos Municipales</td><td></td><td></td><td class="col-importe">{{formatCurrency 0 data.moneda}}</td></tr>
+          {{/if}}
           <tr class="tributos-total"><td colspan="3" class="tributos-total-label">Importe Otros Tributos:{{#if (neq data.moneda "PES")}} {{currencyShortName data.moneda}}{{/if}}</td><td class="col-importe">{{formatCurrency (default data.importeTributos 0) data.moneda}}</td></tr>
         </table>{{> leyendas}}
       </div>
@@ -325,7 +337,7 @@
     {{else if (eq data.cbteLetra "E")}}
     {{#if data.cotizacion}}
     <div class="export-footer-row">
-      <span class="export-footer-left"><b>Tipo de Cambio:</b> {{formatUnitPrice data.cotizacion}}</span>
+      <span class="export-footer-left"><b>Tipo de Cambio:</b> {{formatCotizacion data.cotizacion}}</span>
       <span class="export-footer-right">{{#if data.divisa}}<b>Divisa:</b> {{data.divisa}}{{/if}}</span>
     </div>
     {{/if}}
@@ -335,7 +347,7 @@
       <div class="bottom-col-left">{{> leyendas}}</div>
       <div class="bottom-col-right">
         <div class="total-box">
-          <span class="total-box-label">Importe Total: {{currencyCode data.moneda}}</span>
+          <span class="total-box-label">Importe Total:</span>
           <span class="total-box-value">{{formatCurrency data.importeTotal data.moneda}}</span>
         </div>
       </div>
@@ -343,11 +355,24 @@
     {{else}}
     <div class="bottom-col-right">
       <div class="total-box">
-        <span class="total-box-label">Importe Total: {{currencyCode data.moneda}}</span>
+        <span class="total-box-label">Importe Total:</span>
         <span class="total-box-value">{{formatCurrency data.importeTotal data.moneda}}</span>
       </div>
     </div>
     {{/or}}
+    {{else if (eq data.cbteLetra "C")}}
+    <div class="bottom-columns">
+      <div class="bottom-col-left">{{> leyendas}}</div>
+      <div class="bottom-col-right">
+        <div class="totals-row"><span class="totals-label">Subtotal:</span><span class="totals-value">{{formatCurrency data.importeNetoGravado data.moneda}}</span></div>
+        <div class="totals-row"><span class="totals-label">Importe Otros Tributos:</span><span class="totals-value">{{formatCurrency (default data.importeTributos 0) data.moneda}}</span></div>
+        <div class="total-box">
+          <span class="total-box-label">Importe Total:</span>
+          <span class="total-box-value">{{formatCurrency data.importeTotal data.moneda}}</span>
+        </div>
+        <div class="son-text">Son {{currencyName data.moneda}} {{numberToWords data.importeTotal}}</div>
+      </div>
+    </div>
     {{else}}
     <div class="bottom-columns">
       <div class="bottom-col-left">{{> leyendas}}</div>
@@ -365,7 +390,7 @@
     {{#if (neq data.cbteLetra "E")}}
     {{#if (neq data.moneda "PES")}}
     {{#if data.cotizacion}}
-    <div class="conversion-line">El total de este comprobante expresado en moneda de curso legal - Pesos Argentinos - considerándose un tipo de cambio consignado de {{formatCotizacion data.cotizacion}} asciende a: <b>$ {{formatCurrency (default data.importeTotalPesos (multiply data.importeTotal data.cotizacion))}}</b></div>
+    <div class="conversion-line">El total de este comprobante expresado en moneda de curso legal - Pesos Argentinos - considerándose un tipo de cambio consignado de {{formatCotizacion data.cotizacion}} asciende a: <b>{{formatCurrency (default data.importeTotalPesos (multiply data.importeTotal data.cotizacion))}}</b></div>
     {{/if}}
     {{/if}}
     {{/if}}
