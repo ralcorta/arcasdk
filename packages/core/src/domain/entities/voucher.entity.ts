@@ -95,16 +95,25 @@ export class Voucher {
   }
 
   /**
-   * Validates that the IVA array totals match the ImpIVA field
+   * Validates that the IVA array totals match the ImpIVA field, within the margin of
+   * ARCA's own validation (error 10023): a relative error of 0.01% or an absolute error
+   * of 0.01 per IVA entry. Rounding each entry and the total separately is enough to
+   * make them differ by some cents.
    * @throws Error if IVA array totals don't match ImpIVA
    */
   private validateIVAConsistency(): void {
     if (this.data.Iva && this.data.Iva.length > 0) {
       const totalIVA = this.data.Iva.reduce((sum, iva) => sum + iva.Importe, 0);
 
-      if (Math.abs(this.data.ImpIVA - totalIVA) > 0.01) {
+      const margin = Math.max(
+        0.01 * this.data.Iva.length,
+        0.0001 * Math.abs(this.data.ImpIVA),
+      );
+
+      // 1e-6 absorbs the binary floating point error of adding and subtracting amounts
+      if (Math.abs(this.data.ImpIVA - totalIVA) > margin + 1e-6) {
         throw new Error(
-          `El campo ImpIVA (${this.data.ImpIVA}) debe ser igual a la suma de los importes del array Iva (${totalIVA}).`,
+          `El campo ImpIVA (${this.data.ImpIVA}) debe ser igual a la suma de los importes del array Iva (${Number(totalIVA.toFixed(2))}).`,
         );
       }
     }

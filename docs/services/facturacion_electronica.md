@@ -30,7 +30,7 @@ El método principal para generar una factura y obtener el CAE.
 | `CbteFchHsGen` | string   | _(opcional / CAEA)_ Fecha-hora de generación por contingencia (`yyyymmddhhmiss`). Ver sección CAEA |
 | `ImpTotal`   | number     | Importe total. ARCA (10048) espera `ImpTotConc + ImpNeto + ImpOpEx + ImpTrib + ImpIVA` |
 | `ImpNeto`    | number     | Importe neto gravado                         |
-| `ImpIVA`     | number     | Importe IVA total                            |
+| `ImpIVA`     | number     | Importe IVA total. Debe coincidir con la suma de `Iva[].Importe`, con el margen de ARCA (10023) |
 | `ImpTotConc` | number     | Importe no gravado                           |
 | `ImpOpEx`    | number     | Importe operaciones exentas                  |
 | `ImpTrib`    | number     | Importe de tributos                          |
